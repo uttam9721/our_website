@@ -10,6 +10,7 @@ import Metrics from './components/Metrics';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CommandPalette from './components/CommandPalette';
+import ChatWidget from './components/ChatWidget';
 
 function App() {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
@@ -24,7 +25,7 @@ function App() {
     <div className="bg-[#060913] text-slate-200 min-h-screen selection:bg-sky-500/30 selection:text-white">
       {/* Global Notification Toaster with Dark Aesthetic */}
       <Toaster
-        position="bottom-right"
+        position="top-right"
         toastOptions={{
           style: {
             background: '#0c1220',
@@ -56,6 +57,9 @@ function App() {
         <Contact />
       </main>
       <Footer />
+
+      {/* AI Assistant Chatbot Widget */}
+      <ChatWidget />
     </div>
   );
 }
