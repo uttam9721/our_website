@@ -1,20 +1,6 @@
-import { useState } from "react";
-import { 
-  FaExternalLinkAlt, 
-  FaGithub, 
-  FaLayerGroup, 
-  FaInfoCircle, 
-  FaTimes, 
-  FaCheckCircle, 
-  FaServer, 
-  FaCreditCard, 
-  FaCar, 
-  FaBoxes, 
-  FaUsersCog,
-  FaRobot
-} from "react-icons/fa";
+import { motion } from "framer-motion";
+import { FaExternalLinkAlt, FaGithub, FaRobot, FaCreditCard, FaCar, FaBoxes, FaUsersCog, FaCode } from "react-icons/fa";
 
-// Import real project screenshots from assets for builds with images
 import billnestImg from "../assets/billnest.png";
 import flavoroImg from "../assets/flavoro.png";
 import dogImg from "../assets/dog.png";
@@ -24,643 +10,310 @@ import codeImg from "../assets/code.png";
 import schoolImg from "../assets/school.png";
 import clothingImg from "../assets/image.png";
 import floraImg from "../assets/flora.png";
-// import shopingImg from "../assets/shoping.png"; // Commented out Cart & Checkout System
+import portfolioImg from "../assets/portfolio.png";
 
 const Portfolio = () => {
-  const [activeFilter, setActiveFilter] = useState("all");
-  const [selectedProject, setSelectedProject] = useState(null);
-
   const projects = [
-    // 1. Autonomous Robot Control & Fleet Teleoperation Platform
     {
       id: "robotics-control-platform",
-      title: "Autonomous Robot Teleoperation & Fleet Control Platform",
-      category: "enterprise",
-      subCategory: "frontend",
-      badge: "Robotics & Teleoperation",
+      name: "Autonomous Robot Teleoperation & Fleet Control",
+      subtitle: "Robotics & Teleoperation",
       image: null,
-      iconType: "robotics",
-      summary: "Mission-critical robotics control and teleoperation web platform engineered with React.js and Tailwind CSS. Implemented Auth0 authentication supporting dual login options ('Login with User' for operators & 'Login with Admin' for fleet supervisors), Auth0 Organization creation for multi-tenant enterprise isolation, and Swagger / OpenAPI integration for real-time robot command dispatch, status telemetry, and emergency controls.",
-      architecture: "Modular React.js client architecture styled with Tailwind CSS, utilizing Auth0 Organizations for multi-tenant fleet isolation, role-based route guards for Admin vs User privileges, and Swagger-documented REST APIs for directional telemetry, emergency stop controls, and live device diagnostics.",
-      architectureNote: "Enterprise robotics teleoperation dashboard engineered with React.js, Tailwind CSS, Auth0 Organizations (dual User/Admin roles), and Swagger OpenAPI endpoints.",
-      challenges: "Configured dual-role Auth0 authentication workflows with dynamic organization tenant creation, integrated and validated Swagger endpoints for real-time robotic controls, and built an ultra-responsive operator cockpit UI with zero debounce latency.",
-      techStack: ["React.js", "Tailwind CSS", "Auth0 (RBAC & Orgs)", "Swagger", "REST APIs", "Axios"],
+      icon: <FaRobot className="text-3xl text-[#FF6B6B]" />,
+      description:
+        "Mission-critical robotics control and teleoperation platform with Auth0 dual login (User/Admin), multi-tenant Organizations, and Swagger OpenAPI endpoints.",
+      tech: ["React.js", "Tailwind CSS", "Auth0", "Swagger"],
       demo: "",
       github: null,
-      featured: true,
     },
-
-    // 2. Digital Payment & FinTech Platform
     {
       id: "digital-payments-platform",
-      title: "Digital Payment & FinTech Platform",
-      category: "enterprise",
-      subCategory: "fullstack",
-      badge: "FinTech Architecture",
+      name: "Digital Payment & FinTech Platform",
+      subtitle: "FinTech Architecture",
       image: null,
-      iconType: "fintech",
-      summary: "Modern digital payment and financial services platform built with React (TSX), NestJS, and PostgreSQL, supporting multi-tier merchant transactions, payment gateway workflows, and real-time settlement tracking.",
-      architecture: "React.tsx frontend with modular component architecture, powered by a NestJS enterprise backend, PostgreSQL relational database, and secure payment processing pipelines.",
-      challenges: "Engineered idempotent payment transaction execution, resilient webhook consumption for payment gateways, high-performance PostgreSQL query optimization, and PCI-DSS aligned security practices.",
-      techStack: ["React.tsx", "TypeScript", "NestJS", "PostgreSQL", "Tailwind CSS", "REST APIs"],
+      icon: <FaCreditCard className="text-3xl text-[#FF6B6B]" />,
+      description:
+        "Modern digital payment platform built with React (TSX), NestJS, and PostgreSQL, supporting multi-tier merchant transactions and settlement tracking.",
+      tech: ["React.tsx", "TypeScript", "NestJS", "PostgreSQL"],
       demo: "",
       github: null,
-      featured: true,
     },
-
-    // 2. HR & Fleet Management Platform (Cars, Drivers & Car Inspection)
     {
       id: "fleet-hr-management",
-      title: "HR & Fleet Operations Platform",
-      category: "enterprise",
-      subCategory: "frontend",
-      badge: "Fleet & HR Operations",
+      name: "HR & Fleet Operations Platform",
+      subtitle: "Fleet & HR Operations",
       image: null,
-      iconType: "fleet",
-      summary: "Enterprise HR and fleet management web application built to coordinate drivers, vehicle allocations, shift rosters, and an end-to-end digital Car Inspection workflow with damage documentation and condition reports.",
-      architecture: "Modular React.tsx architecture with robust state machines for vehicle inspection forms, real-time driver allocation views, and secure RESTful API integrations.",
-      challenges: "Architected a complex multi-stage vehicle inspection wizard with photo attachments, offline checklist validation, dynamic driver shift scheduling, and status transition audit logs.",
-      techStack: ["React.tsx", "TypeScript", "Tailwind CSS", "REST APIs", "Axios", "Form State Machine"],
+      icon: <FaCar className="text-3xl text-[#FF6B6B]" />,
+      description:
+        "Enterprise HR and fleet management web app coordinating drivers, vehicle allocations, shift rosters, and digital Car Inspection workflows.",
+      tech: ["React.tsx", "TypeScript", "Tailwind CSS", "REST APIs"],
       demo: "",
       github: null,
-      featured: true,
     },
-
-    // 3. Enterprise B2B Commerce Platform
     {
-      id: "enterprise-b2b-platform",
-      title: "Enterprise B2B Commerce Platform",
-      category: "enterprise",
-      subCategory: "fullstack",
-      badge: "B2B Wholesale Platform",
+      id: "planipro",
+      name: "Planipro — Aspice Affair B2B",
+      subtitle: "Enterprise B2B Platform",
       image: null,
-      iconType: "b2b",
-      summary: "Scalable enterprise B2B platform streamlining wholesale buyer and vendor interactions, bulk ordering systems, vendor quotation negotiation, and automated invoice tracking.",
-      architecture: "React.js frontend paired with Node.js/Express backend APIs, powering interactive dashboards, order management, and reporting workflows.",
-      challenges: "Optimized UI performance using lazy-loaded routes and memoization, ensuring smooth cross-browser compatibility and consistent data rendering across 10+ modules.",
-      techStack: ["React.js", "TypeScript", "Node.js", "Tailwind CSS", "REST APIs", "Memoization"],
-      demo: "",
+      icon: <FaBoxes className="text-3xl text-[#FF6B6B]" />,
+      description:
+        "B2B enterprise platform built with React.js, Node.js/Express, MongoDB, and Nginx reverse proxy, featuring lazy-loaded routes and memoization.",
+      tech: ["React.js", "Node.js", "MongoDB", "Nginx"],
+      demo: "https://planipro.aspiceaffair.com",
       github: null,
-      featured: true,
     },
-
-    // 4. Enterprise CRM & Pipeline Management System
     {
       id: "enterprise-crm",
-      title: "Enterprise CRM & Pipeline Management System",
-      category: "enterprise",
-      subCategory: "frontend",
-      badge: "CRM & Pipeline Platform",
+      name: "Enterprise CRM & Pipeline System",
+      subtitle: "CRM & Pipeline Platform",
       image: null,
-      iconType: "crm",
-      summary: "Custom Customer Relationship Management platform built to track customer lifecycles, sales pipeline stages, interaction histories, deal forecasting, and agent performance metrics.",
-      architecture: "React.tsx frontend engineered with customizable pipeline stage boards, multi-criteria lead filtering, activity audit timelines, and secure API communication.",
-      challenges: "Built interactive drag-and-drop lead stage movement with optimistic UI updates, complex composite search filters, and real-time deal stage transitions.",
-      techStack: ["React.tsx", "TypeScript", "Tailwind CSS", "REST APIs", "Axios"],
+      icon: <FaUsersCog className="text-3xl text-[#FF6B6B]" />,
+      description:
+        "Custom CRM platform tracking customer lifecycles, sales pipeline stages, lead filtering, deal forecasting, and agent performance metrics.",
+      tech: ["React.tsx", "TypeScript", "Tailwind CSS", "Axios"],
       demo: "",
       github: null,
-      featured: false,
     },
-
-    // 5. BillNest — Invoicing & Billing Management
     {
-      id: "billnest",
-      title: "BillNest — Billing & Invoice Platform",
-      category: "enterprise",
-      subCategory: "frontend",
-      badge: "Commercial Web App",
-      image: billnestImg,
-      summary: "Modern invoicing and billing management system built with high-velocity data entry, calculation engines, and clean responsive UI.",
-      architecture: "React.js + Tailwind CSS with modular component composition, responsive layout grids, and client-side calculation caching.",
-      challenges: "Engineered seamless invoice item line additions, real-time tax/discount computation, and print-ready PDF layouts without layout shifts.",
-      techStack: ["React.js", "Tailwind CSS", "JavaScript", "Vercel"],
-      demo: "https://billnest.modexa.in/",
+      id: "modexa",
+      name: "Modexa",
+      subtitle: "Developer Portfolio & AI",
+      image: portfolioImg,
+      description:
+        "Personal engineering studio & portfolio platform built with React.js, Tailwind CSS, Framer Motion, Three.js, and Google Gemini AI.",
+      tech: ["React.js", "Three.js", "Framer Motion", "Gemini AI"],
+      demo: "https://www.modexa.in/",
       github: "https://github.com/uttam9721",
-      featured: true,
     },
-
-    // 6. Qalb — Dating & Matrimonial Real-Time Platform
     {
-      id: "qalb",
-      title: "Qalb — Real-Time Dating & Matrimonial Web App",
-      category: "fullstack",
-      subCategory: "fullstack",
-      badge: "Real-Time Full-Stack",
-      image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80",
-      summary: "Built 100% of the frontend from scratch using React.js, TypeScript, and Tailwind CSS with a scalable, component-based, mobile-first architecture. Featuring real-time chat and meetings.",
-      architecture: "React.js frontend with Firebase Authentication (email/password + mobile OTP), real-time chat via Socket.io, and Context API global state across 5+ feature modules.",
-      challenges: "Integrated 30+ REST API endpoints for profiles, matches, chats, and meetings, securing 100% of user sessions from onboarding.",
-      techStack: ["React.js", "TypeScript", "Tailwind CSS", "Socket.io", "Firebase", "REST APIs"],
+      id: "qalb-soulmate",
+      name: "Qalb Soulmate",
+      subtitle: "Real-Time Dating & Matrimonial",
+      image: analyzerImg,
+      description:
+        "Full-stack matchmaking platform featuring real-time Socket.io messaging, authentication, profile discovery, and responsive UI.",
+      tech: ["React.js", "Node.js", "MongoDB", "Socket.io"],
       demo: "https://qalbsoulmate.com",
       github: "https://github.com/uttam9721",
-      featured: true,
     },
-
-    // 7. Gokul Sweets / Flavoro — Food Ordering Platform
     {
-      id: "flavoro",
-      title: "Gokul Sweets / Flavoro — Food Ordering Platform",
-      category: "frontend",
-      subCategory: "frontend",
-      badge: "State Management (Redux)",
-      image: flavoroImg,
-      summary: "Dynamic food ordering web application with category filtering, cart state persistence, search indexing, and seamless order checkout flow.",
-      architecture: "Engineered using Redux Toolkit slices for centralized cart, filter, and item states. High-performance re-render isolation.",
-      challenges: "Designed instant sub-category filtering without lag, dynamic quantity mutations, and responsive cart drawers for mobile viewports.",
-      techStack: ["React.js", "Tailwind CSS", "Redux Toolkit", "Vercel"],
-      demo: "https://flavoro-amber.vercel.app/",
-      github: "https://github.com/uttam9721/flavoro",
-      featured: true,
+      id: "billnest",
+      name: "BillNest",
+      subtitle: "Billing & Invoice Platform",
+      image: billnestImg,
+      description:
+        "Smart invoicing and billing web application designed for small businesses to generate GST-ready invoices and track payments.",
+      tech: ["React.js", "TypeScript", "Tailwind CSS", "REST APIs"],
+      demo: "https://billnest.modexa.in/",
+      github: "https://github.com/uttam9721",
     },
-
-    // 8. PetWorld — Pet Adoption MERN Platform
     {
-      id: "petworld",
-      title: "PetWorld — Pet Adoption Full-Stack Platform",
-      category: "fullstack",
-      subCategory: "fullstack",
-      badge: "MERN Stack System",
-      image: dogImg,
-      summary: "End-to-end pet adoption platform with user authentication, protected routes, adoption application flows, and administrative CRUD panel.",
-      architecture: "Full MERN stack. Express.js REST API with JWT verification, MongoDB document store, and React client deployed across Vercel & Render.",
-      challenges: "Implemented secure token refresh in HTTP headers, role-based admin endpoints for approving pet listings, and schema validation with Mongoose.",
-      techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT Auth"],
-      demo: "https://pet-word.vercel.app/",
-      github: "https://github.com/uttam9721/petWord",
-      featured: true,
-    },
-
-    // 9. DevScope — Developer Analytics Dashboard
-    {
-      id: "devscope",
-      title: "DevScope — Developer Analytics Dashboard",
-      category: "fullstack",
-      subCategory: "fullstack",
-      badge: "Analytics & APIs",
-      image: analyzerImg,
-      summary: "Centralized developer dashboard aggregating coding statistics from LeetCode, GitHub, HackerRank, and LinkedIn into visual charts.",
-      architecture: "Asynchronous API aggregator querying multiple developer platforms, caching response payloads, and rendering SVG data charts.",
-      challenges: "Handled rate limiting from external developer APIs, normalized disparate profile schemas, and built responsive data visualization cards.",
-      techStack: ["React.js", "Node.js", "Express.js", "Tailwind CSS", "REST APIs"],
-      demo: "",
-      github: "https://github.com/uttam9721/DevScope",
-      featured: false,
-    },
-
-    // 10. CodeView — Code Editor
-    {
-      id: "codeview",
-      title: "CodeView — Web Code Editor & Runner",
-      category: "tools",
-      subCategory: "tools",
-      badge: "Developer Tool",
-      image: codeImg,
-      summary: "In-browser code editor featuring multi-language syntax highlighting, themes, live output console, and code sharing capabilities.",
-      architecture: "Integrated CodeMirror editor engine into React lifecycle, with custom theme bindings, syntax linters, and state sync.",
-      challenges: "Managed keyboard shortcuts, automated bracket closures, and maintained smooth 60fps typing without debounce lag.",
-      techStack: ["React.js", "Tailwind CSS", "CodeMirror", "Node.js"],
-      demo: "",
-      github: "https://github.com/uttam9721/CodeView_collegeProject",
-      featured: false,
-    },
-
-    // 11. CryptoPlace — Live Crypto Market Tracker
-    {
-      id: "cryptoplace",
-      title: "CryptoPlace — Live Crypto Market Tracker",
-      category: "frontend",
-      subCategory: "frontend",
-      badge: "Financial Data UI",
+      id: "crypto-dashboard",
+      name: "CryptoPlace — Crypto Dashboard",
+      subtitle: "Live Market Tracker",
       image: coinImg,
-      summary: "Real-time cryptocurrency tracking platform showing market capitalizations, 24-hour volume graphs, currency conversions, and price alerts.",
-      architecture: "Consumes cryptocurrency ticker APIs with polling intervals and renders dynamic Chart.js time-series graphs.",
-      challenges: "Engineered smooth chart animations on frequent tick updates without re-mounting canvas elements.",
-      techStack: ["React.js", "Tailwind CSS", "Chart.js", "REST APIs", "Vercel"],
+      description:
+        "Real-time cryptocurrency market analytics dashboard with live price feeds, historical charts, and multi-currency conversion.",
+      tech: ["React.js", "CoinGecko API", "Charts", "CSS3"],
       demo: "https://coin-weld-zeta.vercel.app/",
       github: "https://github.com/uttam9721",
-      featured: false,
     },
-
-    // 12. DPGIC — Academic Portal
     {
-      id: "dpgic",
-      title: "DPGIC — Academic Institutional Portal",
-      category: "frontend",
-      subCategory: "frontend",
-      badge: "Institutional Portal",
+      id: "lms-elearning",
+      name: "DPGIC — LMS / E-learning",
+      subtitle: "Academic Portal",
       image: schoolImg,
-      summary: "Comprehensive school web portal with academic notices, admissions guidelines, event galleries, and faculty directory.",
-      architecture: "Component-driven React architecture optimized for fast mobile load times on variable 4G networks.",
-      challenges: "Structured accessible navigation for non-tech-savvy parents and built image lightbox galleries with zero bundle overhead.",
-      techStack: ["React.js", "Tailwind CSS", "JavaScript", "Vercel"],
+      description:
+        "Scalable Learning Management System with role-based routing across 4 user roles, interactive course dashboards, and JWT auth.",
+      tech: ["React.js", "Node.js", "Express.js", "MongoDB"],
       demo: "https://dpgic.vercel.app/",
       github: "https://github.com/uttam9721",
-      featured: false,
     },
-
-    // 13. RudraStyles — Fashion Store
     {
       id: "rudrastyles",
-      title: "RudraStyles — E-Commerce Apparel Catalog",
-      category: "frontend",
-      subCategory: "frontend",
-      badge: "E-Commerce UI",
+      name: "RudraStyles",
+      subtitle: "E-Commerce Apparel Catalog",
       image: clothingImg,
-      summary: "Fashion apparel showcase featuring responsive grid collections, product filters, visual image zoom, and cart preview.",
-      architecture: "Modular UI components with micro-animations for clothing collections, hover zoom previews, and cart drawer interaction.",
-      challenges: "Optimized high-resolution product imagery to maintain sub-1s initial page load time.",
-      techStack: ["React.js", "Tailwind CSS", "Vercel"],
+      description:
+        "Modern e-commerce storefront featuring dynamic product filtering, cart state management, and responsive product galleries.",
+      tech: ["React.js", "Redux", "Tailwind CSS", "JavaScript"],
       demo: "https://rudraStyles.vercel.app/",
       github: "https://github.com/uttam9721/rudraStyles",
-      featured: false,
     },
-
-    // 14. FloraVision — Botanical Showcase
+    {
+      id: "flavoro",
+      name: "Gokul Sweets / Flavoro",
+      subtitle: "Food Ordering Platform",
+      image: flavoroImg,
+      description:
+        "Interactive food ordering web app with category filtering, dynamic cart management, and smooth checkout experience.",
+      tech: ["React.js", "Redux Toolkit", "Tailwind CSS"],
+      demo: "https://flavoro-amber.vercel.app/",
+      github: "https://github.com/uttam9721/flavoro",
+    },
+    {
+      id: "petworld",
+      name: "PetWorld",
+      subtitle: "Pet Adoption Full-Stack",
+      image: dogImg,
+      description:
+        "Full-stack pet adoption platform connecting pet lovers with shelters, complete with search filters and adoption workflows.",
+      tech: ["React.js", "Node.js", "MongoDB", "Tailwind CSS"],
+      demo: "https://pet-word.vercel.app/",
+      github: "https://github.com/uttam9721/petWord",
+    },
+    {
+      id: "devscope",
+      name: "DevScope",
+      subtitle: "Developer Analytics",
+      image: null,
+      icon: <FaCode className="text-3xl text-[#FF6B6B]" />,
+      description:
+        "Developer analytics dashboard for tracking GitHub metrics, coding activity, and repository insights.",
+      tech: ["React.js", "GitHub API", "Tailwind CSS"],
+      demo: "",
+      github: "https://github.com/uttam9721/DevScope",
+    },
+    {
+      id: "codeview",
+      name: "CodeView",
+      subtitle: "Web Code Editor & Runner",
+      image: codeImg,
+      description:
+        "Browser-based code editor and runner supporting live HTML, CSS, and JavaScript preview.",
+      tech: ["React.js", "JavaScript", "CSS3"],
+      demo: "",
+      github: "https://github.com/uttam9721/CodeView_collegeProject",
+    },
     {
       id: "floravision",
-      title: "FloraVision — Botanical Showcase",
-      category: "frontend",
-      subCategory: "frontend",
-      badge: "E-Commerce UI",
+      name: "FloraVision",
+      subtitle: "Botanical Showcase",
       image: floraImg,
-      summary: "Clean botanical e-commerce platform designed with micro-interactions, category tabs, and smooth layout transitions.",
-      architecture: "Lightweight React application highlighting minimalistic design principles and responsive flexbox layouts.",
-      challenges: "Crafted subtle glassmorphism cards and clean responsive design without external heavy UI libraries.",
-      techStack: ["React.js", "Tailwind CSS", "JavaScript", "Vercel"],
+      description:
+        "Responsive botanical showcase web application with clean UI, plant catalog, and smooth animations.",
+      tech: ["React.js", "Tailwind CSS", "JavaScript"],
       demo: "https://floravision-pied.vercel.app/",
       github: "https://github.com/uttam9721",
-      featured: false,
     },
   ];
-
-  const filteredProjects = projects.filter((p) => {
-    if (activeFilter === "all") return true;
-    if (activeFilter === "enterprise") return p.category === "enterprise";
-    if (activeFilter === "fullstack") return p.category === "fullstack" || p.subCategory === "fullstack";
-    if (activeFilter === "frontend") return p.category === "frontend" || p.subCategory === "frontend";
-    if (activeFilter === "tools") return p.category === "tools";
-    return true;
-  });
-
-  const getEnterpriseIcon = (type) => {
-    switch (type) {
-      case "robotics":
-        return <FaRobot className="text-cyan-400" />;
-      case "fintech":
-        return <FaCreditCard className="text-emerald-400" />;
-      case "fleet":
-        return <FaCar className="text-sky-400" />;
-      case "b2b":
-        return <FaBoxes className="text-purple-400" />;
-      case "crm":
-        return <FaUsersCog className="text-amber-400" />;
-      default:
-        return <FaServer className="text-sky-400" />;
-    }
-  };
 
   return (
     <section
       id="Projects"
-      className="relative py-24 bg-[#080d1a] text-slate-200 overflow-hidden border-t border-slate-800/80"
+      className="relative py-16 bg-[#090B0A] text-[#F5F7F4] border-t border-[#FF6B6B]/15 overflow-hidden"
     >
-      <div className="absolute inset-0 tech-grid pointer-events-none opacity-30"></div>
-      <div className="absolute top-1/3 -right-40 w-96 h-96 bg-sky-500/10 rounded-full blur-[140px] pointer-events-none"></div>
+      <div className="absolute inset-0 dot-matrix pointer-events-none opacity-25"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-14 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-mono uppercase tracking-wider">
-            <FaLayerGroup className="text-xs" />
-            <span>Featured Systems & Builds</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white tracking-tight">
-            Shipped systems & <span className="text-heading-gradient">web applications</span>.
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="mb-8"
+        >
+          <span className="inline-block font-mono text-xs uppercase tracking-widest text-[#FF6B6B] mb-2">
+            // 04. Selected Works
+          </span>
+          <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight">
+            Featured <span className="text-accent-gradient">Projects</span>
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-            Full-stack platforms, scalable web architectures, and client interfaces engineered with modern frameworks.
+          <p className="text-[#929B93] text-xs sm:text-sm mt-2 max-w-xl">
+            Enterprise systems, production web apps, and full-stack platforms engineered with clean architecture.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Filter Pills */}
-        <div className="flex justify-center mb-12">
-          <div className="flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-slate-900/90 border border-slate-800 backdrop-blur-md">
-            <button
-              onClick={() => setActiveFilter("all")}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition ${
-                activeFilter === "all"
-                  ? "bg-sky-500 text-white font-semibold shadow-md shadow-sky-500/20"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
-              }`}
-            >
-              All Projects ({projects.length})
-            </button>
-            <button
-              onClick={() => setActiveFilter("enterprise")}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition ${
-                activeFilter === "enterprise"
-                  ? "bg-sky-500 text-white font-semibold shadow-md shadow-sky-500/20"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
-              }`}
-            >
-              Enterprise Platforms
-            </button>
-            <button
-              onClick={() => setActiveFilter("fullstack")}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition ${
-                activeFilter === "fullstack"
-                  ? "bg-sky-500 text-white font-semibold shadow-md shadow-sky-500/20"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
-              }`}
-            >
-              Full-Stack (MERN / Nest)
-            </button>
-            <button
-              onClick={() => setActiveFilter("frontend")}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition ${
-                activeFilter === "frontend"
-                  ? "bg-sky-500 text-white font-semibold shadow-md shadow-sky-500/20"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
-              }`}
-            >
-              Frontend Applications
-            </button>
-            <button
-              onClick={() => setActiveFilter("tools")}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition ${
-                activeFilter === "tools"
-                  ? "bg-sky-500 text-white font-semibold shadow-md shadow-sky-500/20"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
-              }`}
-            >
-              Tools & Editors
-            </button>
-          </div>
-        </div>
-
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project) => (
-            <div
+        {/* Compact 3-Column Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {projects.map((project, idx) => (
+            <motion.article
               key={project.id}
-              className="glass-card rounded-2xl overflow-hidden flex flex-col justify-between border border-slate-800/80 hover:border-slate-700 transition-all duration-300 group hover:-translate-y-1.5 shadow-lg shadow-black/40"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.25) }}
+              className="group rounded-xl bg-[#151A17] border border-[#FF6B6B]/15 hover:border-[#FF6B6B]/45 overflow-hidden flex flex-col transition-all duration-300 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.8)] hover:shadow-[0_12px_30px_-10px_rgba(255,107,107,0.14)]"
             >
-              {/* Project Header: Screenshot OR Architecture Banner */}
-              {project.image ? (
-                <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-[#0a0f1d]">
+              {/* Compact Screenshot or Icon Banner */}
+              <div className="relative h-36 sm:h-40 overflow-hidden bg-[#090B0A] border-b border-[#FF6B6B]/15 flex items-center justify-center">
+                {project.image ? (
                   <img
                     src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
+                    alt={project.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#090e1c] via-[#090e1c]/40 to-transparent"></div>
-
-                  <div className="absolute top-3 left-3">
-                    <span className="px-2.5 py-1 rounded-md text-[10px] font-mono uppercase tracking-wider bg-slate-900/90 text-sky-300 border border-sky-500/30 backdrop-blur-md">
-                      {project.badge}
-                    </span>
-                  </div>
-
-                  {project.featured && (
-                    <div className="absolute top-3 right-3">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-mono uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 backdrop-blur-md">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                        Featured
-                      </span>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                /* Clean Architecture Banner */
-                <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-gradient-to-br from-[#0c1527] via-[#09101d] to-[#060913] p-5 flex flex-col justify-between border-b border-slate-800/80">
-                  <div className="absolute inset-0 tech-grid opacity-30 pointer-events-none"></div>
-                  
-                  {/* Top Bar of Architecture Card */}
-                  <div className="flex items-center justify-between relative z-10">
-                    <div className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xl shadow-inner">
-                      {getEnterpriseIcon(project.iconType)}
-                    </div>
-                    <span className="px-2.5 py-1 rounded-md text-[10px] font-mono uppercase tracking-wider bg-sky-500/10 text-sky-300 border border-sky-500/30 backdrop-blur-md">
-                      {project.badge}
-                    </span>
-                  </div>
-
-                  {/* Bottom details of Architecture Card */}
-                  <div className="relative z-10">
-                    <div className="text-xs font-mono text-emerald-400 flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                      Production Web Architecture
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center tech-grid">
+                    <div className="p-4 rounded-2xl bg-[#151A17] border border-[#FF6B6B]/25">
+                      {project.icon}
                     </div>
                   </div>
-                </div>
-              )}
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#151A17] via-transparent to-transparent opacity-70 pointer-events-none"></div>
+                <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-[#090B0A]/85 backdrop-blur-md border border-[#FF6B6B]/25 font-mono text-[10px] text-[#FF6B6B]">
+                  {project.subtitle}
+                </span>
+              </div>
 
-              {/* Card Body */}
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+              {/* Compact Content */}
+              <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                 <div>
-                  <h3 className="text-lg font-display font-bold text-white group-hover:text-sky-300 transition-colors leading-snug mb-2">
-                    {project.title}
+                  <h3 className="font-display font-bold text-base sm:text-lg text-[#F5F7F4] group-hover:text-[#FF6B6B] transition-colors">
+                    {project.name}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed line-clamp-3">
-                    {project.summary}
+                  <p className="text-xs text-[#929B93] leading-relaxed mt-1 line-clamp-2">
+                    {project.description}
                   </p>
                 </div>
 
-                {/* Tech Stack Pills */}
-                <div className="pt-2">
+                {/* Tech Badges & Actions */}
+                <div className="space-y-3">
                   <div className="flex flex-wrap gap-1.5">
-                    {project.techStack.map((tech, idx) => (
+                    {project.tech.map((t) => (
                       <span
-                        key={idx}
-                        className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-900 text-slate-300 border border-slate-800"
+                        key={t}
+                        className="px-2 py-0.5 rounded bg-[#090B0A] border border-[#FF6B6B]/15 font-mono text-[10px] text-[#929B93]"
                       >
-                        {tech}
+                        {t}
                       </span>
                     ))}
                   </div>
-                </div>
 
-                {/* Card Actions */}
-                <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
-                  <button
-                    onClick={() => setSelectedProject(project)}
-                    className="inline-flex items-center gap-1.5 text-xs text-sky-400 hover:text-sky-300 font-medium py-1 px-2 rounded-lg hover:bg-sky-500/10 transition"
-                  >
-                    <FaInfoCircle className="text-xs" />
-                    <span>Deep Dive</span>
-                  </button>
-
-                  <div className="flex items-center gap-2">
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition"
-                        title="View Source Code on GitHub"
-                      >
-                        <FaGithub className="text-sm" />
-                      </a>
-                    )}
-
-                    {project.demo ? (
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-sky-600 hover:bg-sky-500 shadow-md shadow-sky-600/30 transition"
-                      >
-                        <span>Live Demo</span>
-                        <FaExternalLinkAlt className="text-[10px]" />
-                      </a>
-                    ) : (
-                      <span className="text-[11px] font-mono text-slate-500 py-1.5 px-2">
-                        Production Architecture
-                      </span>
-                    )}
-                  </div>
+                  {(project.demo || project.github) && (
+                    <div className="flex items-center gap-2 pt-2 border-t border-[#FF6B6B]/10">
+                      {project.demo && (
+                        <a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FF6B6B] hover:bg-[#ff8585] text-[#090B0A] font-display font-bold text-[11px] transition"
+                        >
+                          <span>Live Demo</span>
+                          <FaExternalLinkAlt className="text-[9px]" />
+                        </a>
+                      )}
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#090B0A] hover:bg-[#1c231f] text-[#F5F7F4] border border-[#FF6B6B]/20 hover:border-[#FF6B6B]/50 font-mono text-[11px] transition"
+                        >
+                          <FaGithub className="text-xs" />
+                          <span>GitHub</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
+            </motion.article>
           ))}
         </div>
       </div>
-
-      {/* Architecture Deep Dive Modal */}
-      {selectedProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div 
-            className="w-full max-w-2xl bg-[#0c1220] border border-slate-700 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className="px-6 py-4 bg-[#080d19] border-b border-slate-800 flex items-center justify-between">
-              <div>
-                <span className="text-[11px] font-mono text-sky-400 uppercase tracking-wider block">
-                  Project Deep Dive
-                </span>
-                <h3 className="text-lg font-bold text-white">
-                  {selectedProject.title}
-                </h3>
-              </div>
-              <button
-                onClick={() => setSelectedProject(null)}
-                className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
-              >
-                <FaTimes />
-              </button>
-            </div>
-
-            {/* Modal Scrollable Content */}
-            <div className="p-6 overflow-y-auto space-y-6 text-sm text-slate-300">
-              {/* Project Snapshot Header */}
-              {selectedProject.image ? (
-                <div className="rounded-xl overflow-hidden border border-slate-800 h-48 bg-slate-900">
-                  <img
-                    src={selectedProject.image}
-                    alt={selectedProject.title}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              ) : (
-                <div className="rounded-xl overflow-hidden border border-slate-800 p-6 bg-gradient-to-br from-[#0c1527] to-[#070b14] flex flex-col justify-between">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="px-2.5 py-1 rounded-md text-xs font-mono bg-sky-500/10 border border-sky-500/30 text-sky-400">
-                      {selectedProject.badge}
-                    </span>
-                    <span className="text-xs font-mono text-emerald-400 flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                      Active Production System
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-300 font-mono leading-relaxed">
-                    {selectedProject.architectureNote || "Scalable architecture engineered with strict TypeScript typing, modular services, and high-performance database indexing."}
-                  </p>
-                </div>
-              )}
-
-              {/* Summary */}
-              <div>
-                <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2 font-semibold">
-                  Overview & Purpose
-                </h4>
-                <p className="leading-relaxed text-slate-300 text-sm">
-                  {selectedProject.summary}
-                </p>
-              </div>
-
-              {/* System Architecture */}
-              <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
-                <h4 className="text-xs font-mono uppercase tracking-wider text-sky-400 font-semibold flex items-center gap-2">
-                  <FaServer className="text-xs" />
-                  <span>Architecture & Stack</span>
-                </h4>
-                <p className="text-xs text-slate-300 leading-relaxed font-mono">
-                  {selectedProject.architecture}
-                </p>
-              </div>
-
-              {/* Engineering Challenges Solved */}
-              <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
-                <h4 className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-2">
-                  <FaCheckCircle className="text-xs" />
-                  <span>Technical Challenges Overcome</span>
-                </h4>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  {selectedProject.challenges}
-                </p>
-              </div>
-
-              {/* Tech Stack List */}
-              <div>
-                <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2 font-semibold">
-                  Technologies Utilized
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {selectedProject.techStack.map((tech, idx) => (
-                    <span
-                      key={idx}
-                      className="px-3 py-1 rounded-md text-xs font-mono bg-slate-900 text-sky-300 border border-slate-800"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Modal Footer Actions */}
-            <div className="px-6 py-3.5 bg-[#080d19] border-t border-slate-800 flex items-center justify-end gap-3">
-              {selectedProject.github && (
-                <a
-                  href={selectedProject.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 border border-slate-700 transition flex items-center gap-2"
-                >
-                  <FaGithub />
-                  <span>Source Code</span>
-                </a>
-              )}
-              {selectedProject.demo ? (
-                <a
-                  href={selectedProject.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-sky-500 hover:bg-sky-400 shadow-md shadow-sky-500/20 transition flex items-center gap-2"
-                >
-                  <span>Open Live Demo</span>
-                  <FaExternalLinkAlt className="text-[10px]" />
-                </a>
-              ) : (
-                <span className="text-xs font-mono text-slate-500 px-3 py-2">
-                  Production Architecture
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 };

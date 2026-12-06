@@ -10,22 +10,25 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #060913;
+  background-color: #090B0A;
 }
 
 body {
-  background-color: #060913;
-  color: #e2e8f0;
+  background-color: #090B0A;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 107, 107, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(255, 107, 107, 0.04), transparent);
+  color: #F5F7F4;
   font-family: 'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
   width: 100%;
-  selection-background-color: #38bdf8;
-  selection-color: #060913;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: rgba(56, 189, 248, 0.3);
-  color: #f8fafc;
+  background: rgba(255, 107, 107, 0.25);
+  color: #FF6B6B;
 }
 
 /* Custom Sleek Scrollbar */
@@ -34,68 +37,72 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #060913;
+  background: #090B0A;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #151A17;
+  border: 1px solid rgba(255, 107, 107, 0.2);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: rgba(255, 107, 107, 0.35);
 }
 
 /* Hide scrollbar utility */
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
 @layer utilities {
+
   /* Subtle Engineering Grid & Dot Texture */
   .dot-matrix {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-image: radial-gradient(rgba(255, 107, 107, 0.12) 1px, transparent 1px);
+    background-size: 26px 26px;
   }
 
   .tech-grid {
-    background-image: 
-      linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
-    background-size: 40px 40px;
+    background-image:
+      linear-gradient(rgba(255, 107, 107, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 107, 107, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
   }
 
   /* Refined Glass Surfaces */
   .glass-card {
-    background: rgba(15, 22, 41, 0.65);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    background: rgba(21, 26, 23, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 107, 107, 0.15);
+    box-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 107, 107, 0.08);
   }
 
   .glass-card-hover {
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   }
+
   .glass-card-hover:hover {
-    border-color: rgba(56, 189, 248, 0.35);
+    border-color: rgba(255, 107, 107, 0.42);
     transform: translateY(-3px);
-    box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.15), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    box-shadow: 0 18px 40px -14px rgba(255, 107, 107, 0.16), inset 0 1px 0 0 rgba(255, 107, 107, 0.15);
   }
 
   /* Human & Professional Typography Gradients */
   .text-heading-gradient {
-    background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+    background: linear-gradient(180deg, #F5F7F4 0%, #929B93 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .text-accent-gradient {
-    background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #34d399 100%);
+    background: linear-gradient(135deg, #FF6B6B 0%, #FF4D4D 55%, #FFA3A3 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -108,33 +115,33 @@ body {
 
   /* Backward Compatibility styles for existing classes */
   .cyber-grid {
-    background-image: 
+    background-image:
       linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
       linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
     background-size: 40px 40px;
   }
-  
+
   .cyber-glass {
     background: rgba(15, 22, 41, 0.7);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.08);
   }
-  
+
   .neon-text {
     background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-  
+
   .orb-cyan {
     background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
   }
-  
+
   .orb-pink {
     background: radial-gradient(circle, rgba(129, 140, 248, 0.12) 0%, transparent 70%);
   }
-  
+
   .orb-purple {
     background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
   }

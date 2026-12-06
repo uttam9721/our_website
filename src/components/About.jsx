@@ -1,12 +1,11 @@
-import { 
-  FaBriefcase, 
-  FaGraduationCap, 
-  FaAward, 
-  FaCheckCircle, 
-  FaExternalLinkAlt, 
-  FaCode, 
-  FaShieldAlt, 
-  FaRocket 
+import { motion } from "framer-motion";
+import {
+  FaBriefcase,
+  FaCheckCircle,
+  FaExternalLinkAlt,
+  FaAward,
+  FaRocket,
+  FaShieldAlt,
 } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 
@@ -19,30 +18,30 @@ const About = () => {
       location: "Chandigarh, India",
       type: "Full-Time",
       website: "https://inextwebtechnologies.com/",
-      description: "Developing and maintaining ERP-based internal web applications and B2B platforms supporting 8+ enterprise modules.",
+      description:
+        "Developing and maintaining ERP-based internal web applications and B2B platforms supporting 8+ enterprise modules.",
       highlights: [
         "Developed and maintained ERP web applications and B2B platforms using React.js, TypeScript, Tailwind CSS, HTML5, and CSS3.",
-        "Built 15+ scalable, reusable React.js components for ERPAG (enterprise workflow platform), improving UI maintainability and reducing component re-render cycles by 25%.",
-        "Optimized ERPAG dashboard modules using memoization and lazy-loaded routes, reducing initial bundle size by ~30% and improving perceived load speed.",
-        "Integrated 20+ REST APIs to power interactive dashboards, user management, orders, and reports across Aspice Affair B2B solutions, collaborating closely on Node.js/Express endpoint contracts.",
-        "Collaborated with a cross-functional team of 5+ backend developers to ensure seamless API communication and consistent data rendering across 10+ modules."
+        "Built 15+ scalable, reusable React.js components for ERPAG, improving UI maintainability and reducing component re-render cycles by 25%.",
+        "Optimized ERPAG dashboard modules using memoization and lazy-loaded routes, reducing initial bundle size by ~30%.",
+        "Integrated 20+ REST APIs across Aspice Affair B2B solutions, collaborating closely on Node.js/Express endpoint contracts.",
       ],
-      skills: ["React.js", "TypeScript", "Tailwind CSS", "REST APIs", "TanStack Query", "Memoization"],
+      skills: ["React.js", "TypeScript", "Tailwind CSS", "REST APIs", "TanStack Query"],
     },
     {
-      company: "Amzsoft Innovexa Pvt. Ltd.",
-      role: "Full Stack Web Developer",
-      period: "Jan 2025 — Mar 2026",
-      location: "Lucknow, UP",
-      type: "Full-Time",
-      website: "https://www.amzsoftinnovexa.com/",
-      description: "Converted from intern to full-time Full Stack Web Developer, taking ownership of end-to-end feature delivery across frontend and backend.",
+      company: "LzyCrazy Pvt. Ltd.",
+      role: "Full Stack Web Developer Intern",
+      period: "Nov 2025 — Mar 2026",
+      location: "Noida, UP (Remote)",
+      type: "Internship",
+      website: "https://lzycrazy.com/",
+      description:
+        "Delivered production-ready features for Lzycrazy Academy (LMS) and a real-time dating web application with 100% responsive UI built from scratch.",
       highlights: [
-        "Converted from intern to full-time Full Stack Web Developer, taking ownership of end-to-end feature delivery across frontend and backend.",
-        "Built and maintained scalable web applications using React.js on the frontend and Node.js/Express on the backend, integrating REST APIs with database-backed services.",
-        "Extended the Learning Management System (LMS) with new full-stack features, role-based routing, and an interactive course dashboard used across 4 user roles."
+        "Built and consumed Node.js/Express REST APIs, and implemented secure authentication and role-based access control (RBAC) spanning 3 distinct user roles with MongoDB-backed collections.",
+        "Refactored global state management using Context API across 3 core modules, cutting unnecessary re-renders by 20% and reducing page interaction latency.",
       ],
-      skills: ["MERN Stack", "React.js", "Node.js", "Express.js", "MongoDB", "REST APIs"],
+      skills: ["React.js", "Node.js", "Express.js", "MongoDB", "Context API", "RBAC"],
     },
     {
       company: "Amzsoft Innovexa Pvt. Ltd.",
@@ -51,39 +50,46 @@ const About = () => {
       location: "Lucknow, UP",
       type: "Internship",
       website: "https://www.amzsoftinnovexa.com/",
-      description: "Rigorous 6-month web development internship building scalable client components and LMS features.",
+      description:
+        "Engineered a Learning Management System (LMS) with a React.js frontend and Node.js/Express.js REST APIs on the backend.",
       highlights: [
-        "Built a scalable Learning Management System (LMS) frontend using React.js, implementing JWT authentication, role-based routing across 4 user roles, and an interactive course dashboard.",
-        "Collaborated in an Agile/Scrum team of 6, participating in 2-week sprint planning, daily standups, and 50+ Git-based code reviews.",
-        "Built 10+ reusable components using component-driven architecture and responsive design, integrated with REST APIs for dynamic content."
+        "Implemented JWT authentication and role-based routing across 4 user roles, with MongoDB-backed services powering an interactive course dashboard.",
+        "Collaborated in an Agile/Scrum team of 6 with 50+ Git-based code reviews and built 10+ reusable components.",
       ],
-      skills: ["React.js", "JavaScript", "JWT Auth", "Git & GitHub", "Agile/Scrum"],
+      skills: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT Auth", "Agile/Scrum"],
     },
+  ];
+
+  const stats = [
+    { value: "1.5+", label: "Years Experience", sub: "Commercial Engineering" },
+    { value: "20+", label: "Projects Shipped", sub: "ERP, FinTech, Robotics, B2B" },
+    { value: "180+", label: "LeetCode Solved", sub: "Data Structures & Algorithms" },
+    { value: "1", label: "NPM Package", sub: "cb-react-smart-loader" },
   ];
 
   const milestones = [
     {
-      icon: <SiLeetcode className="text-amber-500" />,
+      icon: <SiLeetcode className="text-[#FF6B6B]" />,
       title: "180+ LeetCode DSA Solved",
-      desc: "Solved 180+ algorithmic problems on LeetCode, strengthening DSA proficiency across arrays, trees, and dynamic programming.",
+      desc: "Strengthened problem-solving across arrays, trees, graphs, and dynamic programming.",
       link: "https://leetcode.com/u/uttammaurya01/",
     },
     {
-      icon: <FaAward className="text-sky-400" />,
-      title: "Web Development Certificate — GeeksforGeeks",
-      desc: "Certified in Web Development (2024) covering full-stack architecture, backend REST APIs, and database modeling.",
+      icon: <FaAward className="text-[#FF6B6B]" />,
+      title: "Web Development — GeeksforGeeks",
+      desc: "Certified in full-stack architecture, REST APIs, and database modeling (2024).",
       link: null,
     },
     {
-      icon: <FaRocket className="text-rose-400" />,
-      title: "Published NPM Package",
-      desc: "Author of cb-react-smart-loader on npm registry for the global React developer ecosystem.",
+      icon: <FaRocket className="text-[#FF6B6B]" />,
+      title: "Published NPM Library",
+      desc: "Author of cb-react-smart-loader on npmjs.com for the React ecosystem.",
       link: "https://www.npmjs.com/package/cb-react-smart-loader",
     },
     {
-      icon: <FaShieldAlt className="text-emerald-400" />,
+      icon: <FaShieldAlt className="text-[#FF6B6B]" />,
       title: "Enterprise Production Systems",
-      desc: "Engineered scalable web applications across Robotics Teleoperation, FinTech, Fleet & HR Operations, B2B, and ERP modules.",
+      desc: "Engineered Robotics Teleoperation, FinTech, Fleet & HR Operations, and B2B platforms.",
       link: null,
     },
   ];
@@ -91,234 +97,172 @@ const About = () => {
   return (
     <section
       id="About"
-      className="relative py-20 sm:py-24 bg-[#080d1a] text-slate-200 overflow-hidden border-t border-slate-800/80"
+      className="relative py-24 bg-[#090B0A] text-[#F5F7F4] border-t border-[#FF6B6B]/15 overflow-hidden"
     >
-      <div className="absolute inset-0 tech-grid pointer-events-none opacity-30"></div>
-      <div className="absolute top-1/2 left-0 w-80 h-80 bg-sky-500/5 rounded-full blur-[140px] pointer-events-none"></div>
+      <div className="absolute inset-0 dot-matrix pointer-events-none opacity-25"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-mono uppercase tracking-wider">
-            <FaCode className="text-xs" />
-            <span>Background & Commercial Experience</span>
+        {/* Editorial About Header & Intro */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="grid lg:grid-cols-12 gap-10 items-start mb-16"
+        >
+          <div className="lg:col-span-5">
+            <span className="inline-block font-mono text-xs uppercase tracking-widest text-[#FF6B6B] mb-3">
+              // 01. About Me
+            </span>
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight">
+              Engineering{" "}
+              <span className="text-accent-gradient">Scalable</span> Web
+              Architecture.
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white tracking-tight">
-            Crafting code with <span className="text-heading-gradient">purpose & precision</span>.
-          </h2>
-          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-            Engineering scalable web architectures, reducing re-render overhead, and shipping reliable enterprise software.
-          </p>
+
+          <div className="lg:col-span-7 space-y-4 text-[#929B93] text-sm sm:text-base leading-relaxed">
+            <p>
+              I&apos;m <strong className="text-[#F5F7F4]">Uttam Kumar</strong> (Uttam Maurya), a Frontend &amp; Full-Stack MERN Developer based in Bangalore, India. With <strong className="text-[#FF6B6B]">1.5+ years</strong> of commercial experience, I specialize in building fast, maintainable, and production-grade web applications.
+            </p>
+            <p>
+              From architecting multi-tenant robotics teleoperation dashboards with Auth0 RBAC to optimizing enterprise ERP modules and publishing open-source React libraries, I focus on clean code, performance, and measurable user impact.
+            </p>
+          </div>
+        </motion.div>
+
+        {/* Statistics Cards */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-20">
+          {stats.map((stat, i) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.08 }}
+              className="p-5 sm:p-6 rounded-2xl bg-[#151A17] border border-[#FF6B6B]/15 hover:border-[#FF6B6B]/45 transition group"
+            >
+              <div className="font-display font-extrabold text-3xl sm:text-4xl text-[#FF6B6B] mb-1">
+                {stat.value}
+              </div>
+              <div className="font-display font-semibold text-sm sm:text-base text-[#F5F7F4]">
+                {stat.label}
+              </div>
+              <div className="font-mono text-[11px] text-[#929B93] mt-1">
+                {stat.sub}
+              </div>
+            </motion.div>
+          ))}
         </div>
 
-        {/* Narrative & Education Grid */}
-        <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 mb-16 sm:mb-20">
-          {/* Engineering Philosophy Card */}
-          <div className="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 space-y-5">
-            <h3 className="text-xl font-display font-bold text-white flex items-center gap-2.5">
-              <FaShieldAlt className="text-sky-400 text-lg" />
-              <span>Engineering Philosophy</span>
+        {/* Experience Vertical Timeline */}
+        <div id="Experience" className="pt-8 scroll-mt-24">
+          <div className="mb-12">
+            <span className="inline-block font-mono text-xs uppercase tracking-widest text-[#FF6B6B] mb-2">
+              // 02. Experience
+            </span>
+            <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#F5F7F4]">
+              Career <span className="text-[#FF6B6B]">Timeline</span>
             </h3>
-
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              I am a Full-Stack & Frontend Developer with a B.Tech in Information Technology from 
-              <strong className="text-white"> Ambalika Institute of Management and Technology, Lucknow</strong>. 
-              My development focus centers on building enterprise-grade applications, optimizing component rendering lifecycles, and engineering clean REST API contracts.
-            </p>
-
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              At <strong className="text-sky-300">I-next Web Technologies</strong>, I led frontend performance initiatives that cut component re-render cycles by 25% and reduced initial bundle sizes by ~30% through route-level code splitting and memoization.
-            </p>
-
-            <div className="grid sm:grid-cols-3 gap-3 pt-2">
-              <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                <span className="text-sky-400 font-mono text-xs font-bold block mb-1">01. MODULARITY</span>
-                <p className="text-xs text-slate-400">Atomic, reusable components that scale across 10+ enterprise modules.</p>
-              </div>
-              <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                <span className="text-emerald-400 font-mono text-xs font-bold block mb-1">02. PERFORMANCE</span>
-                <p className="text-xs text-slate-400">Memoization, lazy routes, and ~30% bundle footprint reductions.</p>
-              </div>
-              <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                <span className="text-purple-400 font-mono text-xs font-bold block mb-1">03. RELIABILITY</span>
-                <p className="text-xs text-slate-400">Strict TypeScript typing, RBAC auth, and resilient API contracts.</p>
-              </div>
-            </div>
           </div>
 
-          {/* Education Card (Exact Details from CV) */}
-          <div className="lg:col-span-5 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-xl font-display font-bold text-white flex items-center gap-2.5">
-                  <FaGraduationCap className="text-emerald-400 text-xl" />
-                  <span>Education</span>
-                </h3>
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-mono bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
-                  2021 – 2025
-                </span>
-              </div>
-
-              <div className="space-y-2">
-                <h4 className="text-base font-semibold text-white">
-                  Bachelor of Technology (B.Tech)
-                </h4>
-                <p className="text-sm text-sky-400 font-medium">
-                  Information Technology
-                </p>
-                <p className="text-xs text-slate-300 leading-relaxed font-medium">
-                  Ambalika Institute of Management and Technology
-                </p>
-                <p className="text-xs text-slate-400 font-mono">
-                  Lucknow, Uttar Pradesh
-                </p>
-              </div>
-
-              <div className="mt-4 pt-4 border-t border-slate-800/80">
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Rigorous academic curriculum covering Data Structures & Algorithms, Object-Oriented Software Design, Operating Systems, Database Management Systems, and Web Technologies.
-                </p>
-              </div>
-            </div>
-
-            <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-3">
-              <span className="text-2xl">🎓</span>
-              <div>
-                <p className="text-xs font-semibold text-slate-200">Degree Status</p>
-                <p className="text-[11px] text-slate-400 font-mono">B.Tech in Information Technology</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Commercial Work Experience Timeline (Exact from CV) */}
-        <div className="mb-16 sm:mb-20">
-          <div className="flex items-center gap-3 mb-8 sm:mb-10">
-            <div className="p-2 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400">
-              <FaBriefcase className="text-base" />
-            </div>
-            <div>
-              <h3 className="text-2xl font-display font-bold text-white">
-                Work Experience
-              </h3>
-              <p className="text-xs text-slate-400 font-mono">
-                Production software engineering roles across IT firms
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-6">
+          <div className="relative border-l border-[#FF6B6B]/25 ml-3 sm:ml-6 space-y-10">
             {experiences.map((exp, index) => (
-              <div
-                key={index}
-                className="glass-card glass-card-hover rounded-2xl p-6 sm:p-8"
+              <motion.div
+                key={`${exp.company}-${exp.role}`}
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: index * 0.1 }}
+                className="relative pl-7 sm:pl-10"
               >
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-800/80">
-                  <div>
-                    <div className="flex items-center gap-3 flex-wrap">
-                      <h4 className="text-lg sm:text-xl font-bold text-white">
-                        {exp.role}
-                      </h4>
-                      <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-sky-500/10 text-sky-400 border border-sky-500/20">
-                        {exp.type}
-                      </span>
+                {/* Timeline Dot */}
+                <span className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#090B0A] border-2 border-[#FF6B6B] shadow-[0_0_12px_rgba(255,107,107,0.6)]"></span>
+
+                <div className="p-6 sm:p-7 rounded-2xl bg-[#151A17] border border-[#FF6B6B]/15 hover:border-[#FF6B6B]/40 transition">
+                  <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
+                    <div>
+                      <div className="flex items-center gap-2.5 flex-wrap">
+                        <h4 className="font-display font-bold text-lg sm:text-xl text-[#F5F7F4]">
+                          {exp.role}
+                        </h4>
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#FF6B6B]/10 border border-[#FF6B6B]/30 font-mono text-[11px] text-[#FF6B6B]">
+                          {exp.type}
+                        </span>
+                      </div>
+                      <a
+                        href={exp.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#FF6B6B] hover:underline mt-1"
+                      >
+                        <FaBriefcase className="text-xs" />
+                        <span>{exp.company}</span>
+                        <FaExternalLinkAlt className="text-[10px]" />
+                      </a>
                     </div>
-                    <div className="flex items-center gap-3 mt-1 flex-wrap">
-                      <span className="text-emerald-400 font-medium text-sm">
-                        {exp.company}
-                      </span>
-                      <span className="text-slate-500 text-xs font-mono">
-                        📍 {exp.location}
-                      </span>
-                      {exp.website && (
-                        <a
-                          href={exp.website}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-slate-500 hover:text-slate-300 text-xs flex items-center gap-1 transition"
-                        >
-                          <FaExternalLinkAlt className="text-[10px]" />
-                          <span>Website</span>
-                        </a>
-                      )}
+
+                    <div className="text-left sm:text-right font-mono text-xs text-[#929B93]">
+                      <div className="text-[#F5F7F4]">{exp.period}</div>
+                      <div>{exp.location}</div>
                     </div>
                   </div>
 
-                  <span className="text-xs font-mono text-slate-400 bg-slate-900/90 px-3 py-1.5 rounded-lg border border-slate-800 self-start md:self-center">
-                    {exp.period}
-                  </span>
-                </div>
+                  <p className="text-sm text-[#929B93] mb-4">{exp.description}</p>
 
-                <p className="text-slate-300 text-sm mb-4 leading-relaxed">
-                  {exp.description}
-                </p>
+                  <ul className="space-y-2 mb-5">
+                    {exp.highlights.map((item, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F5F7F4]/85"
+                      >
+                        <FaCheckCircle className="text-[#FF6B6B] text-xs mt-1 shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                <div className="space-y-2.5 mb-6">
-                  {exp.highlights.map((item, i) => (
-                    <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
-                      <FaCheckCircle className="text-sky-400 text-xs mt-1 shrink-0" />
-                      <span className="leading-relaxed">{item}</span>
-                    </div>
-                  ))}
+                  <div className="flex flex-wrap gap-2">
+                    {exp.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="px-2.5 py-1 rounded-lg bg-[#090B0A] border border-[#FF6B6B]/15 font-mono text-[11px] text-[#929B93]"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-800/60">
-                  {exp.skills.map((skill, i) => (
-                    <span
-                      key={i}
-                      className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-900 text-slate-300 border border-slate-800"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
 
-        {/* Verified Milestones & Achievements Grid */}
-        <div>
-          <div className="flex items-center gap-3 mb-8">
-            <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
-              <FaAward className="text-base" />
+        {/* Key Milestones */}
+        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {milestones.map((m, idx) => (
+            <div
+              key={idx}
+              className="p-5 rounded-2xl bg-[#151A17]/70 border border-[#FF6B6B]/15 hover:border-[#FF6B6B]/35 transition"
+            >
+              <div className="text-xl mb-3">{m.icon}</div>
+              <h5 className="font-display font-bold text-sm text-[#F5F7F4] mb-1.5">
+                {m.title}
+              </h5>
+              <p className="text-xs text-[#929B93] leading-relaxed">{m.desc}</p>
+              {m.link && (
+                <a
+                  href={m.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 mt-3 font-mono text-[11px] text-[#FF6B6B] hover:underline"
+                >
+                  <span>Verify</span>
+                  <FaExternalLinkAlt className="text-[9px]" />
+                </a>
+              )}
             </div>
-            <div>
-              <h3 className="text-2xl font-display font-bold text-white">
-                Certifications & Achievements
-              </h3>
-              <p className="text-xs text-slate-400 font-mono">
-                Verified achievements from official credentials
-              </p>
-            </div>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {milestones.map((item, idx) => (
-              <div
-                key={idx}
-                className="glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-slate-700 transition"
-              >
-                <div>
-                  <div className="text-2xl mb-3">{item.icon}</div>
-                  <h4 className="text-base font-bold text-white mb-2">{item.title}</h4>
-                  <p className="text-xs text-slate-400 leading-relaxed mb-4">{item.desc}</p>
-                </div>
-
-                {item.link && (
-                  <a
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs text-sky-400 hover:text-sky-300 font-mono pt-2 border-t border-slate-800/80 transition"
-                  >
-                    <span>Verify Profile</span>
-                    <FaExternalLinkAlt className="text-[10px]" />
-                  </a>
-                )}
-              </div>
-            ))}
-          </div>
+          ))}
         </div>
       </div>
     </section>

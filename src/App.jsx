@@ -22,7 +22,7 @@ function App() {
   }, []);
 
   return (
-    <div className="bg-[#060913] text-slate-200 min-h-screen selection:bg-sky-500/30 selection:text-white">
+    <div className="bg-[#090B0A] text-[#F5F7F4] min-h-screen selection:bg-[#FF6B6B]/30 selection:text-[#FF6B6B]">
       {/* Global Notification Toaster with Dark Aesthetic */}
       <Toaster
         position="top-right"

@@ -291,22 +291,22 @@ function ChatWidget() {
             className="fixed bottom-24 right-4 sm:right-6 w-[94vw] sm:w-[400px] h-[580px] max-h-[82vh] bg-[#0c1222] border border-slate-800/90 rounded-2xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8),0_0_20px_rgba(56,189,248,0.15)] z-50 flex flex-col overflow-hidden backdrop-blur-xl"
           >
             {/* Header */}
-            <div className="bg-gradient-to-r from-sky-600 via-indigo-600 to-emerald-600 px-4 py-3 text-white flex justify-between items-center shadow-md select-none">
+            <div className="bg-[#0f172a] border-b border-slate-800/90 px-4 py-3 text-white flex justify-between items-center shadow-sm select-none">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 shadow-inner">
-                  <FaRobot className="text-lg text-sky-200" />
+                <div className="w-9 h-9 rounded-xl bg-sky-500/10 flex items-center justify-center border border-sky-500/30 shadow-inner">
+                  <FaRobot className="text-lg text-sky-400" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h3 className="font-display font-bold text-sm tracking-wide">
+                    <h3 className="font-display font-bold text-sm tracking-wide text-slate-100">
                       Uttam AI
                     </h3>
                     <span className="flex h-2 w-2 relative">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                     </span>
                   </div>
-                  <p className="text-[10px] font-mono text-sky-100/80">
+                  <p className="text-[10px] font-mono text-slate-400">
                     Powered by Google Gemini
                   </p>
                 </div>

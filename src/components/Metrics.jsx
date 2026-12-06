@@ -1,10 +1,8 @@
-import { 
-  FaGithub, 
-  FaExternalLinkAlt, 
-  FaCodeBranch, 
-  FaFire, 
-  FaBrain, 
-  FaTerminal 
+import { motion } from "framer-motion";
+import {
+  FaGithub,
+  FaExternalLinkAlt,
+  FaTerminal,
 } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 
@@ -21,21 +19,21 @@ const Metrics = () => {
   const pinnedRepos = [
     {
       name: "B2B Commerce Platform",
-      desc: "Scalable enterprise B2B platform streamlining wholesale buyer and vendor interactions, bulk ordering systems, vendor quotation negotiation, and automated invoice tracking.",
+      desc: "Scalable enterprise B2B platform streamlining wholesale buyer and vendor interactions, bulk ordering, and invoice tracking.",
       language: "React.js / TypeScript / Node.js",
       category: "Enterprise B2B",
       link: "https://github.com/uttam9721",
     },
     {
       name: "Qalb",
-      desc: "Real-time matchmaking and matrimonial platform built 100% from scratch with React, TypeScript, Tailwind CSS, Firebase authentication, and Socket.io live chat.",
+      desc: "Real-time matchmaking platform built from scratch with React, TypeScript, Tailwind CSS, Firebase auth, and Socket.io live chat.",
       language: "React / TypeScript / Socket.io",
       category: "Real-Time Full-Stack",
       link: "https://qalbsoulmate.com",
     },
     {
       name: "BillNest",
-      desc: "Modern invoicing and commercial billing management platform with high-velocity data entry, calculation engines, and print-ready PDF generation.",
+      desc: "Modern invoicing and commercial billing management platform with high-velocity data entry and print-ready PDF generation.",
       language: "React.js / Tailwind CSS / Vercel",
       category: "Commercial Web App",
       link: "https://billnest.modexa.in/",
@@ -45,170 +43,134 @@ const Metrics = () => {
   return (
     <section
       id="Stats"
-      className="relative py-24 bg-[#080d1a] text-slate-200 overflow-hidden border-t border-slate-800/80"
+      className="relative py-20 bg-[#090B0A] text-[#F5F7F4] overflow-hidden border-t border-[#FF6B6B]/15"
     >
-      <div className="absolute inset-0 tech-grid pointer-events-none opacity-30"></div>
-      <div className="absolute bottom-10 left-10 w-96 h-96 bg-amber-500/5 rounded-full blur-[140px] pointer-events-none"></div>
+      <div className="absolute inset-0 tech-grid pointer-events-none opacity-35"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-mono uppercase tracking-wider">
-            <FaTerminal className="text-xs" />
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="mb-12"
+        >
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#151A17] border border-[#FF6B6B]/25 text-[#FF6B6B] text-xs font-mono uppercase tracking-wider mb-3">
+            <FaTerminal className="text-[11px]" />
             <span>Verified Code Analytics</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white tracking-tight">
-            Problem solving & <span className="text-heading-gradient">open source activity</span>.
+          <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight">
+            Problem solving &amp;{" "}
+            <span className="text-accent-gradient">open source activity</span>.
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+          <p className="text-[#929B93] text-xs sm:text-sm mt-2 max-w-2xl">
             Consistent coding discipline across algorithm challenges, open-source repositories, and system design.
           </p>
-        </div>
+        </motion.div>
 
-        {/* LeetCode & DSA Section */}
-        <div className="grid lg:grid-cols-12 gap-8 mb-16 items-center">
-          {/* Left Column: LeetCode Profile Card */}
-          <div className="lg:col-span-5 glass-card rounded-2xl p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div className="grid lg:grid-cols-12 gap-6 items-start">
+          {/* Left: LeetCode DSA Breakdown */}
+          <motion.div
+            initial={{ opacity: 0, x: -16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-6 p-6 rounded-2xl bg-[#151A17] border border-[#FF6B6B]/15 space-y-5"
+          >
+            <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-500 text-2xl">
-                  <SiLeetcode />
+                <div className="w-10 h-10 rounded-xl bg-[#090B0A] border border-[#FF6B6B]/30 flex items-center justify-center text-[#FF6B6B]">
+                  <SiLeetcode className="text-xl" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                    LeetCode Profile
+                  <h3 className="font-display font-bold text-lg text-[#F5F7F4]">
+                    LeetCode DSA
                   </h3>
-                  <p className="text-xs font-mono text-slate-400">
-                    @uttammaurya01
+                  <p className="font-mono text-xs text-[#FF6B6B]">
+                    180+ Problems Solved
                   </p>
                 </div>
               </div>
-
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
-                <FaFire className="text-amber-500" />
-                Active
-              </span>
+              <a
+                href="https://leetcode.com/u/uttammaurya01/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#090B0A] border border-[#FF6B6B]/20 hover:border-[#FF6B6B] font-mono text-[11px] text-[#F5F7F4] transition"
+              >
+                <span>Profile</span>
+                <FaExternalLinkAlt className="text-[9px] text-[#FF6B6B]" />
+              </a>
             </div>
-
-            {/* Total Solved Badge */}
-            <div className="p-5 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between">
-              <div>
-                <p className="text-xs font-mono uppercase text-slate-400 tracking-wider">
-                  Total Solved Problems
-                </p>
-                <div className="text-3xl font-display font-bold text-white mt-1">
-                  180+ <span className="text-xs font-mono text-amber-400 font-normal">Problems</span>
-                </div>
-              </div>
-              <div className="w-14 h-14 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 font-bold text-lg font-mono">
-                180+
-              </div>
-            </div>
-
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Consistently sharpening algorithmic logic and computational efficiency with a focus on optimal space & time complexities (Big-O analysis).
-            </p>
-
-            <a
-              href="https://leetcode.com/u/uttammaurya01/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 transition"
-            >
-              <span>View LeetCode Public Profile</span>
-              <FaExternalLinkAlt className="text-[10px]" />
-            </a>
-          </div>
-
-          {/* Right Column: Topic Breakdown Bars */}
-          <div className="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 space-y-4">
-            <h4 className="text-sm font-mono uppercase tracking-wider text-slate-400 font-semibold mb-2 flex items-center gap-2">
-              <FaBrain className="text-sky-400" />
-              <span>Core Data Structures & Algorithmic Topics</span>
-            </h4>
 
             <div className="space-y-3.5">
-              {dsaTopics.map((topic, i) => (
-                <div key={i} className="space-y-1">
-                  <div className="flex justify-between text-xs">
-                    <span className="font-medium text-slate-300">{topic.name}</span>
-                    <span className="font-mono text-amber-400 text-[11px]">{topic.count}</span>
+              {dsaTopics.map((topic) => (
+                <div key={topic.name} className="space-y-1.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-[#F5F7F4] font-medium">{topic.name}</span>
+                    <span className="font-mono text-[#FF6B6B] text-[11px]">{topic.count}</span>
                   </div>
-                  <div className="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+                  <div className="h-1.5 w-full rounded-full bg-[#090B0A] overflow-hidden border border-[#FF6B6B]/10">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-sky-500 to-amber-500 transition-all duration-1000"
+                      className="h-full rounded-full bg-[#FF6B6B]"
                       style={{ width: `${topic.progress}%` }}
                     ></div>
                   </div>
                 </div>
               ))}
             </div>
-          </div>
-        </div>
+          </motion.div>
 
-        {/* GitHub Repositories & Open Source Grid */}
-        <div>
-          <div className="flex items-center justify-between mb-8">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xl">
-                <FaGithub />
+          {/* Right: Open-Source & Pinned Repositories */}
+          <motion.div
+            initial={{ opacity: 0, x: 16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-6 space-y-4"
+          >
+            <div className="flex items-center justify-between px-1">
+              <div className="flex items-center gap-2 text-sm font-display font-bold text-[#F5F7F4]">
+                <FaGithub className="text-[#FF6B6B]" />
+                <span>Pinned Open-Source &amp; Builds</span>
               </div>
-              <div>
-                <h3 className="text-2xl font-display font-bold text-white">
-                  GitHub Repositories & Highlights
-                </h3>
-                <p className="text-xs text-slate-400 font-mono">
-                  Explore active codebases on github.com/uttam9721
-                </p>
-              </div>
+              <a
+                href="https://github.com/uttam9721"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-xs text-[#FF6B6B] hover:underline inline-flex items-center gap-1"
+              >
+                <span>@uttam9721</span>
+                <FaExternalLinkAlt className="text-[9px]" />
+              </a>
             </div>
 
-            <a
-              href="https://github.com/uttam9721"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-mono text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition"
-            >
-              <span>GitHub Profile</span>
-              <FaExternalLinkAlt className="text-[10px]" />
-            </a>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {pinnedRepos.map((repo, idx) => (
+            {pinnedRepos.map((repo) => (
               <a
-                key={idx}
+                key={repo.name}
                 href={repo.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-sky-500/40 transition group hover:-translate-y-1 relative overflow-hidden"
+                className="block p-4 rounded-xl bg-[#151A17] border border-[#FF6B6B]/15 hover:border-[#FF6B6B]/45 transition group"
               >
-                <div className="absolute top-0 right-0 w-24 h-24 bg-sky-500/5 rounded-full blur-2xl pointer-events-none group-hover:bg-sky-500/15 transition-all"></div>
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2">
-                      <FaCodeBranch className="text-sky-400 text-sm" />
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-300 font-semibold">
-                        {repo.category}
-                      </span>
-                    </div>
-                    <span className="text-xs text-slate-500 group-hover:text-slate-300 transition">↗</span>
-                  </div>
-                  <h4 className="text-base font-bold text-white group-hover:text-sky-300 transition-colors mb-2 font-display">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <h4 className="font-display font-bold text-base text-[#F5F7F4] group-hover:text-[#FF6B6B] transition-colors">
                     {repo.name}
                   </h4>
-                  <p className="text-xs text-slate-400 leading-relaxed mb-4">
-                    {repo.desc}
-                  </p>
+                  <span className="px-2 py-0.5 rounded bg-[#090B0A] border border-[#FF6B6B]/20 font-mono text-[10px] text-[#FF6B6B]">
+                    {repo.category}
+                  </span>
                 </div>
-
-                <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
-                  <span className="text-slate-400 font-medium">{repo.language}</span>
-                  <span className="text-sky-400 group-hover:translate-x-0.5 transition-transform">Explore Codebase</span>
+                <p className="text-xs text-[#929B93] leading-relaxed mb-2.5">
+                  {repo.desc}
+                </p>
+                <div className="flex items-center justify-between text-[11px] font-mono text-[#929B93]">
+                  <span>{repo.language}</span>
+                  <FaExternalLinkAlt className="text-[10px] text-[#FF6B6B] opacity-70 group-hover:opacity-100" />
                 </div>
               </a>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

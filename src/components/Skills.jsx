@@ -1,248 +1,173 @@
-import { useState } from "react";
-import { 
-  SiReact, 
-  SiNextdotjs, 
-  SiTypescript, 
-  SiJavascript, 
-  SiTailwindcss, 
-  SiRedux, 
-  SiHtml5, 
-  SiNodedotjs, 
-  SiExpress, 
-  SiNestjs, 
-  SiSocketdotio, 
-  SiMongodb, 
-  SiPostgresql, 
-  SiMysql, 
-  SiFirebase, 
-  SiClerk, 
-  SiAuth0, 
-  SiGithub, 
-  SiDocker, 
-  SiPostman, 
+import { motion } from "framer-motion";
+import {
+  SiReact,
+  SiNextdotjs,
+  SiTypescript,
+  SiJavascript,
+  SiTailwindcss,
+  SiRedux,
+  SiHtml5,
+  SiCss3,
+  SiNodedotjs,
+  SiExpress,
+  SiNestjs,
+  SiSocketdotio,
+  SiMongodb,
+  SiPostgresql,
+  SiMysql,
+  SiRedis,
+  SiFirebase,
+  SiClerk,
+  SiAuth0,
+  SiGit,
+  SiGithub,
+  SiDocker,
+  SiPostman,
   SiSwagger,
-  SiVite, 
-  SiNpm 
+  SiVite,
+  SiNpm,
 } from "react-icons/si";
 import { FaLaptopCode, FaServer, FaDatabase, FaTools, FaShieldAlt, FaKey } from "react-icons/fa";
 
 const Skills = () => {
-  const [activeCategory, setActiveCategory] = useState("all");
-
-  const categories = [
+  const skillGroups = [
     {
-      id: "frontend",
       title: "Frontend & Client Architecture",
-      icon: <FaLaptopCode className="text-sky-400" />,
+      icon: <FaLaptopCode className="text-[#FF6B6B]" />,
       description: "Building responsive, accessible, and fast user interfaces with modern React ecosystem.",
-      skills: [
-        { name: "React.js", level: "Advanced", icon: <SiReact className="text-sky-400" />, note: "Hooks, Context, Custom Hooks, Performance" },
-        { name: "TypeScript", level: "Proficient", icon: <SiTypescript className="text-blue-400" />, note: "Strict Typing, Generics, Interfaces" },
-        { name: "Next.js", level: "Proficient", icon: <SiNextdotjs className="text-white" />, note: "App Router, SSR, Server Components" },
-        { name: "JavaScript (ES6+)", level: "Advanced", icon: <SiJavascript className="text-yellow-400" />, note: "Async/Await, Closures, Event Loop" },
-        { name: "Redux Toolkit", level: "Proficient", icon: <SiRedux className="text-purple-400" />, note: "Slices, Async Thunks, Store Architecture" },
-        { name: "Tailwind CSS", level: "Advanced", icon: <SiTailwindcss className="text-cyan-400" />, note: "Custom Design Tokens, Responsive, Dark Mode" },
-        { name: "HTML5 & CSS3", level: "Advanced", icon: <SiHtml5 className="text-orange-500" />, note: "Semantic Structure, Grid, Flexbox, Animations" },
+      items: [
+        { name: "React.js", icon: <SiReact className="text-[#61DAFB]" /> },
+        { name: "TypeScript", icon: <SiTypescript className="text-[#3178C6]" /> },
+        { name: "Next.js", icon: <SiNextdotjs className="text-[#F5F7F4]" /> },
+        { name: "JavaScript (ES6+)", icon: <SiJavascript className="text-[#F7DF1E]" /> },
+        { name: "Redux Toolkit", icon: <SiRedux className="text-[#764ABC]" /> },
+        { name: "Tailwind CSS", icon: <SiTailwindcss className="text-[#06B6D4]" /> },
+        { name: "HTML5", icon: <SiHtml5 className="text-[#E34F26]" /> },
+        { name: "CSS3", icon: <SiCss3 className="text-[#1572B6]" /> },
       ],
     },
     {
-      id: "backend",
       title: "Backend & Real-Time Services",
-      icon: <FaServer className="text-emerald-400" />,
+      icon: <FaServer className="text-[#FF6B6B]" />,
       description: "Architecting secure RESTful endpoints, auth flows, and real-time WebSocket communication.",
-      skills: [
-        { name: "Node.js", level: "Advanced", icon: <SiNodedotjs className="text-emerald-500" />, note: "Event-driven architecture, Streams, REST" },
-        { name: "NestJS", level: "Proficient", icon: <SiNestjs className="text-red-500" />, note: "Controllers, Services, Modules, Dependency Injection" },
-        { name: "Express.js", level: "Advanced", icon: <SiExpress className="text-slate-300" />, note: "Custom Middleware, Route Controllers, Error Handlers" },
-        { name: "Socket.io", level: "Proficient", icon: <SiSocketdotio className="text-white" />, note: "Real-time bidirectional events, chat, live sync" },
-        { name: "RESTful APIs", level: "Advanced", icon: <FaServer className="text-sky-400" />, note: "Resource modeling, HTTP verbs, status codes, CORS" },
+      items: [
+        { name: "Node.js", icon: <SiNodedotjs className="text-[#339933]" /> },
+        { name: "NestJS", icon: <SiNestjs className="text-[#E0234E]" /> },
+        { name: "Express.js", icon: <SiExpress className="text-[#F5F7F4]" /> },
+        { name: "Socket.io", icon: <SiSocketdotio className="text-[#F5F7F4]" /> },
+        { name: "RESTful APIs", icon: <FaServer className="text-[#FF6B6B]" /> },
       ],
     },
     {
-      id: "auth",
-      title: "Authentication & Identity Management",
-      icon: <FaShieldAlt className="text-amber-400" />,
-      description: "Implementing user onboarding, token lifecycles, OAuth providers, and role-based permissions.",
-      skills: [
-        { name: "Firebase Auth", level: "Advanced", icon: <SiFirebase className="text-amber-400" />, note: "Phone OTP, Email/Password, Social Providers" },
-        { name: "Clerk", level: "Proficient", icon: <SiClerk className="text-purple-400" />, note: "Modern Session Management, User Profiles, MFA" },
-        { name: "Auth0", level: "Proficient", icon: <SiAuth0 className="text-orange-400" />, note: "Organizations, User & Admin Roles, Multi-Tenant Auth" },
-        { name: "JWT Authentication", level: "Advanced", icon: <FaKey className="text-emerald-400" />, note: "Access & Refresh Tokens, Header Verification" },
-        { name: "RBAC (Access Control)", level: "Advanced", icon: <FaShieldAlt className="text-sky-400" />, note: "Role-Based Route Guards, Protected Views" },
+      title: "Authentication & Identity",
+      icon: <FaShieldAlt className="text-[#FF6B6B]" />,
+      description: "User onboarding, token lifecycles, OAuth providers, and role-based access control.",
+      items: [
+        { name: "Firebase Auth", icon: <SiFirebase className="text-[#FFCA28]" /> },
+        { name: "Clerk", icon: <SiClerk className="text-[#6C47FF]" /> },
+        { name: "Auth0", icon: <SiAuth0 className="text-[#EB5424]" /> },
+        { name: "JWT Auth", icon: <FaKey className="text-[#FF6B6B]" /> },
+        { name: "RBAC", icon: <FaShieldAlt className="text-[#FF6B6B]" /> },
       ],
     },
     {
-      id: "database",
-      title: "Databases & Storage Modeling",
-      icon: <FaDatabase className="text-purple-400" />,
-      description: "Designing schema structures, indexing query patterns, and managing application state persistence.",
-      skills: [
-        { name: "PostgreSQL", level: "Proficient", icon: <SiPostgresql className="text-blue-400" />, note: "Relational Schemas, Constraints, Indexes, Foreign Keys" },
-        { name: "MongoDB", level: "Advanced", icon: <SiMongodb className="text-emerald-400" />, note: "Aggregation pipeline, Schema validation, Atlas" },
-        { name: "Mongoose ODM", level: "Advanced", icon: <SiMongodb className="text-emerald-300" />, note: "Data modeling, Hooks, Population, Indexing" },
-        { name: "SQL / MySQL", level: "Proficient", icon: <SiMysql className="text-sky-400" />, note: "Relational queries, Joins, Table normalization" },
+      title: "Databases & Storage",
+      icon: <FaDatabase className="text-[#FF6B6B]" />,
+      description: "Schema design, indexing query patterns, caching, and persistent storage.",
+      items: [
+        { name: "MongoDB", icon: <SiMongodb className="text-[#47A248]" /> },
+        { name: "Mongoose", icon: <SiMongodb className="text-[#880000]" /> },
+        { name: "PostgreSQL", icon: <SiPostgresql className="text-[#4169E1]" /> },
+        { name: "SQL / MySQL", icon: <SiMysql className="text-[#4479A1]" /> },
+        { name: "Redis", icon: <SiRedis className="text-[#DC382D]" /> },
       ],
     },
     {
-      id: "devops",
       title: "Tooling, DevOps & Workflows",
-      icon: <FaTools className="text-amber-400" />,
-      description: "Production packaging, version control branching, automated deployments, and API validation.",
-      skills: [
-        { name: "Swagger / OpenAPI", level: "Advanced", icon: <SiSwagger className="text-emerald-400" />, note: "API Contracts, Schema Validation, Endpoint Testing" },
-        { name: "Postman", level: "Advanced", icon: <SiPostman className="text-orange-400" />, note: "API collections, automated testing, mock servers" },
-        { name: "Git & GitHub", level: "Advanced", icon: <SiGithub className="text-slate-200" />, note: "Branching strategies, PR reviews, merge management" },
-        { name: "Docker", level: "Intermediate", icon: <SiDocker className="text-sky-400" />, note: "Containerization, Dockerfiles, dev environments" },
-        { name: "NPM Publishing", level: "Proficient", icon: <SiNpm className="text-red-500" />, note: "Package bundling, semantic versioning, readme docs" },
-        { name: "Vite & Vercel", level: "Advanced", icon: <SiVite className="text-purple-400" />, note: "Lightning builds, instant preview deployments" },
+      icon: <FaTools className="text-[#FF6B6B]" />,
+      description: "Production packaging, version control, API validation, and containerization.",
+      items: [
+        { name: "Git", icon: <SiGit className="text-[#F05032]" /> },
+        { name: "GitHub", icon: <SiGithub className="text-[#F5F7F4]" /> },
+        { name: "Docker", icon: <SiDocker className="text-[#2496ED]" /> },
+        { name: "Postman", icon: <SiPostman className="text-[#FF6C37]" /> },
+        { name: "Swagger", icon: <SiSwagger className="text-[#85EA2D]" /> },
+        { name: "Vite", icon: <SiVite className="text-[#646CFF]" /> },
+        { name: "NPM", icon: <SiNpm className="text-[#CB3837]" /> },
       ],
     },
   ];
 
-  const displayedCategories = activeCategory === "all" 
-    ? categories 
-    : categories.filter(c => c.id === activeCategory);
-
   return (
     <section
       id="Skills"
-      className="relative py-24 bg-[#060913] text-slate-200 overflow-hidden border-t border-slate-800/80"
+      className="relative py-20 bg-[#090B0A] text-[#F5F7F4] border-t border-[#FF6B6B]/15 overflow-hidden"
     >
-      <div className="absolute inset-0 dot-matrix pointer-events-none opacity-30"></div>
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-indigo-500/5 rounded-full blur-[140px] pointer-events-none"></div>
+      <div className="absolute inset-0 tech-grid pointer-events-none opacity-40"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono uppercase tracking-wider">
-            <FaTools className="text-xs" />
-            <span>Technical Arsenal</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white tracking-tight">
-            Architected for <span className="text-heading-gradient">performance & scale</span>.
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="mb-12"
+        >
+          <span className="inline-block font-mono text-xs uppercase tracking-widest text-[#FF6B6B] mb-3">
+            // 03. Technical Stack
+          </span>
+          <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight">
+            Core <span className="text-accent-gradient">Technologies</span>
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-            Technologies and engineering tools I utilize daily to engineer resilient full-stack systems.
+          <p className="text-[#929B93] text-sm sm:text-base mt-3 max-w-2xl">
+            Production-tested tools and frameworks I use to architect fast, reliable, and scalable full-stack applications.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Category Tabs */}
-        <div className="flex justify-center mb-12">
-          <div className="flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-slate-900/90 border border-slate-800 backdrop-blur-md">
-            <button
-              onClick={() => setActiveCategory("all")}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition ${
-                activeCategory === "all"
-                  ? "bg-sky-500 text-white font-semibold shadow-md shadow-sky-500/20"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
+        {/* Skill Category Cards */}
+        <div className="grid md:grid-cols-2 gap-5">
+          {skillGroups.map((group, idx) => (
+            <motion.div
+              key={group.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: idx * 0.06 }}
+              className={`p-6 rounded-2xl bg-[#151A17] border border-[#FF6B6B]/15 hover:border-[#FF6B6B]/40 transition group ${
+                idx === skillGroups.length - 1 && skillGroups.length % 2 !== 0
+                  ? "md:col-span-2"
+                  : ""
               }`}
             >
-              All Domains
-            </button>
-            <button
-              onClick={() => setActiveCategory("frontend")}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition ${
-                activeCategory === "frontend"
-                  ? "bg-sky-500 text-white font-semibold shadow-md shadow-sky-500/20"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
-              }`}
-            >
-              Frontend
-            </button>
-            <button
-              onClick={() => setActiveCategory("backend")}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition ${
-                activeCategory === "backend"
-                  ? "bg-sky-500 text-white font-semibold shadow-md shadow-sky-500/20"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
-              }`}
-            >
-              Backend & APIs
-            </button>
-            <button
-              onClick={() => setActiveCategory("auth")}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition ${
-                activeCategory === "auth"
-                  ? "bg-sky-500 text-white font-semibold shadow-md shadow-sky-500/20"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
-              }`}
-            >
-              Authentication & Security
-            </button>
-            <button
-              onClick={() => setActiveCategory("database")}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition ${
-                activeCategory === "database"
-                  ? "bg-sky-500 text-white font-semibold shadow-md shadow-sky-500/20"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
-              }`}
-            >
-              Databases
-            </button>
-            <button
-              onClick={() => setActiveCategory("devops")}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition ${
-                activeCategory === "devops"
-                  ? "bg-sky-500 text-white font-semibold shadow-md shadow-sky-500/20"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
-              }`}
-            >
-              DevOps & Tools
-            </button>
-          </div>
-        </div>
-
-        {/* Categories Stack */}
-        <div className="space-y-10">
-          {displayedCategories.map((cat) => (
-            <div key={cat.id} className="glass-card rounded-2xl p-6 sm:p-8">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-800">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700/80 text-xl">
-                    {cat.icon}
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-display font-bold text-white">
-                      {cat.title}
-                    </h3>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      {cat.description}
-                    </p>
-                  </div>
+              <div className="flex items-center gap-3 mb-2">
+                <div className="w-10 h-10 rounded-xl bg-[#090B0A] border border-[#FF6B6B]/25 flex items-center justify-center text-lg">
+                  {group.icon}
                 </div>
-                <span className="text-xs font-mono text-slate-500 bg-slate-900 px-3 py-1 rounded-lg border border-slate-800 self-start sm:self-center">
-                  {cat.skills.length} Core Technologies
-                </span>
+                <h3 className="font-display font-bold text-lg sm:text-xl text-[#F5F7F4]">
+                  {group.title}
+                </h3>
               </div>
 
-              {/* Skills Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                {cat.skills.map((skill, i) => (
-                  <div
-                    key={i}
-                    className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 hover:bg-slate-900/90 transition group flex flex-col justify-between"
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-2.5">
-                        <span className="text-2xl group-hover:scale-110 transition duration-200">
-                          {skill.icon}
-                        </span>
-                        <span className="font-semibold text-sm text-slate-200 group-hover:text-white transition">
-                          {skill.name}
-                        </span>
-                      </div>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-sky-400 border border-slate-700/60">
-                        {skill.level}
-                      </span>
-                    </div>
+              <p className="text-xs sm:text-sm text-[#929B93] mb-5">
+                {group.description}
+              </p>
 
-                    <p className="text-[11px] text-slate-400 leading-tight mt-1 font-mono">
-                      {skill.note}
-                    </p>
-                  </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+                {group.items.map((tech) => (
+                  <motion.div
+                    key={tech.name}
+                    whileHover={{ y: -2, borderColor: "rgba(255,107,107,0.5)" }}
+                    className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#090B0A] border border-[#FF6B6B]/15 transition cursor-default"
+                  >
+                    <span className="text-base shrink-0">{tech.icon}</span>
+                    <span className="font-mono text-xs text-[#F5F7F4] truncate">
+                      {tech.name}
+                    </span>
+                  </motion.div>
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

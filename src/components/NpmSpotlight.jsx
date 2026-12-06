@@ -1,12 +1,12 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
-import { 
-  FaNpm, 
-  FaCopy, 
-  FaCheck, 
-  FaExternalLinkAlt, 
-  FaBoxOpen, 
-  FaHeart 
+import {
+  FaNpm,
+  FaCopy,
+  FaCheck,
+  FaExternalLinkAlt,
+  FaBoxOpen,
+  FaHeart
 } from "react-icons/fa";
 
 const NpmSpotlight = () => {
@@ -23,7 +23,7 @@ const NpmSpotlight = () => {
   return (
     <section
       id="NpmPackage"
-      className="relative py-24 bg-[#060913] text-slate-200 overflow-hidden border-t border-slate-800/80"
+      className="relative py-20 bg-[#090B0A] text-[#F5F7F4] overflow-hidden border-t border-[#FF6B6B]/15"
     >
       <div className="absolute inset-0 dot-matrix pointer-events-none opacity-30"></div>
       <div className="absolute top-1/2 left-1/4 w-80 h-80 bg-red-500/5 rounded-full blur-[140px] pointer-events-none"></div>
@@ -68,7 +68,7 @@ const NpmSpotlight = () => {
               </div>
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                A lightweight, highly customizable React loader library engineered to eliminate clunky spinner assets. 
+                A lightweight, highly customizable React loader library engineered to eliminate clunky spinner assets.
                 Built with zero external CSS dependencies, customizable speed, size parameters, and smooth GPU-accelerated CSS animations.
               </p>
 
@@ -173,31 +173,28 @@ const NpmSpotlight = () => {
               <div className="flex justify-center gap-2">
                 <button
                   onClick={() => setActiveSpinner("orbit")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono transition ${
-                    activeSpinner === "orbit"
+                  className={`px-3 py-1.5 rounded-lg text-xs font-mono transition ${activeSpinner === "orbit"
                       ? "bg-sky-500/20 text-sky-300 border border-sky-500/40"
                       : "text-slate-400 hover:text-white bg-slate-800/60"
-                  }`}
+                    }`}
                 >
                   Orbit Spinner
                 </button>
                 <button
                   onClick={() => setActiveSpinner("pulse")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono transition ${
-                    activeSpinner === "pulse"
+                  className={`px-3 py-1.5 rounded-lg text-xs font-mono transition ${activeSpinner === "pulse"
                       ? "bg-sky-500/20 text-sky-300 border border-sky-500/40"
                       : "text-slate-400 hover:text-white bg-slate-800/60"
-                  }`}
+                    }`}
                 >
                   Pulse Dots
                 </button>
                 <button
                   onClick={() => setActiveSpinner("ring")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono transition ${
-                    activeSpinner === "ring"
+                  className={`px-3 py-1.5 rounded-lg text-xs font-mono transition ${activeSpinner === "ring"
                       ? "bg-sky-500/20 text-sky-300 border border-sky-500/40"
                       : "text-slate-400 hover:text-white bg-slate-800/60"
-                  }`}
+                    }`}
                 >
                   Smooth Ring
                 </button>

@@ -1,174 +1,152 @@
 import { useState, useEffect } from "react";
-const logo = "/logo.jpg";
 import { Link } from "react-scroll";
-import { 
-  FaBars, 
-  FaTimes, 
-  FaFilePdf, 
-  FaSearch 
-} from "react-icons/fa";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaBars, FaTimes, FaFilePdf, FaSearch } from "react-icons/fa";
 
 const Navbar = ({ onOpenCommandPalette }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navLinks = [
     { name: "Home", to: "Home" },
-    { name: "About & Journey", to: "About" },
+    { name: "About", to: "About" },
     { name: "Skills", to: "Skills" },
     { name: "Projects", to: "Projects" },
-    { name: "Open Source", to: "NpmPackage" },
-    { name: "Metrics", to: "Stats" },
+    { name: "Experience", to: "Experience" },
     { name: "Contact", to: "Contact" },
   ];
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 transition-all duration-300 py-3 px-4 sm:px-6">
-        <div 
+      <header className="fixed top-0 left-0 right-0 z-40 py-3 px-4 sm:px-6 transition-all duration-300">
+        <div
           className={`max-w-7xl mx-auto rounded-2xl transition-all duration-300 border ${
-            scrolled 
-              ? "bg-[#090e1c]/85 backdrop-blur-xl border-slate-700/50 shadow-2xl shadow-sky-950/20 py-2.5 px-4 sm:px-6" 
-              : "bg-[#090e1c]/50 backdrop-blur-md border-slate-800/60 py-3 px-4 sm:px-6"
+            scrolled
+              ? "bg-[#090B0A]/90 backdrop-blur-xl border-[#FF6B6B]/20 shadow-[0_12px_40px_-12px_rgba(255,107,107,0.12)] py-2.5 px-4 sm:px-6"
+              : "bg-[#151A17]/55 backdrop-blur-md border-[#FF6B6B]/15 py-3 px-4 sm:px-6"
           }`}
         >
           <div className="flex items-center justify-between">
-            {/* Logo & Identity */}
+            {/* Brand Logo: Uttam Kumar */}
             <Link
               to="Home"
               smooth
               duration={500}
-              className="flex items-center gap-3 cursor-pointer group"
+              className="flex items-center gap-2.5 cursor-pointer group"
             >
-              <div className="relative">
-                <img
-                  src={logo}
-                  alt="Uttam Kumar"
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-sky-400/40 group-hover:border-sky-400 transition duration-300 shadow-md"
-                />
-                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-[#090e1c] animate-pulse"></span>
+              <div className="w-9 h-9 rounded-xl bg-[#151A17] border border-[#FF6B6B]/30 flex items-center justify-center shadow-[0_0_15px_rgba(255,107,107,0.15)] group-hover:border-[#FF6B6B] transition">
+                <span className="font-mono font-bold text-sm text-[#FF6B6B]">UK</span>
               </div>
               <div className="flex flex-col">
-                <span className="font-display font-bold text-white text-base tracking-tight leading-tight group-hover:text-sky-300 transition-colors">
-                  Uttam Kumar
+                <span className="font-display font-extrabold text-[#F5F7F4] text-base sm:text-lg tracking-wide leading-none">
+                  Uttam Kumar<span className="text-[#FF6B6B]">.</span>
                 </span>
-                <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5 leading-tight">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  Available for Hire
+                <span className="text-[10px] font-mono text-[#929B93] tracking-widest uppercase mt-0.5">
+                  Full-Stack Engineer
                 </span>
               </div>
             </Link>
 
-            {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+            {/* Desktop Navigation */}
+            <nav className="hidden lg:flex items-center gap-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.to}
                   to={link.to}
                   smooth
                   duration={500}
-                  offset={-90}
+                  offset={-88}
                   spy
-                  activeClass="text-sky-400 bg-sky-500/10 font-semibold"
-                  className="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 cursor-pointer transition-all duration-200"
+                  activeClass="!text-[#FF6B6B] bg-[#FF6B6B]/10 border-[#FF6B6B]/30"
+                  className="px-3.5 py-1.5 rounded-lg text-sm font-medium text-[#929B93] hover:text-[#F5F7F4] border border-transparent hover:bg-[#151A17] cursor-pointer transition-all duration-200"
                 >
                   {link.name}
                 </Link>
               ))}
             </nav>
 
-            {/* Right Side Actions */}
+            {/* Right Actions */}
             <div className="flex items-center gap-2 sm:gap-3">
-              {/* Command Palette Trigger */}
-              <button
-                onClick={onOpenCommandPalette}
-                className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-mono text-slate-300 bg-slate-800/60 hover:bg-slate-700/60 border border-slate-700/60 hover:border-slate-600 transition"
-                title="Search commands (Ctrl+K)"
-              >
-                <FaSearch className="text-slate-400 text-xs" />
-                <span className="text-slate-400">Quick Actions</span>
-                <kbd className="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-[10px] text-slate-300 font-sans font-bold">
-                  Ctrl K
-                </kbd>
-              </button>
+              {onOpenCommandPalette && (
+                <button
+                  onClick={onOpenCommandPalette}
+                  title="Quick Search (Ctrl+K)"
+                  className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#151A17] border border-[#FF6B6B]/15 hover:border-[#FF6B6B]/40 text-xs font-mono text-[#929B93] hover:text-[#F5F7F4] transition"
+                >
+                  <FaSearch className="text-[10px] text-[#FF6B6B]" />
+                  <span>⌘K</span>
+                </button>
+              )}
 
-              {/* Resume Download Button */}
               <a
-                href="/Uttam_Kumar_CV.pdf?v=20261031"
+                href="/Uttam_Kumar_CV.pdf?v=20261206"
                 target="_blank"
                 rel="noopener noreferrer"
-                download="Uttam_Kumar_CV.pdf"
-                className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 shadow-md shadow-sky-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FF6B6B] hover:bg-[#ff8585] text-[#090B0A] font-display font-bold text-xs sm:text-sm shadow-[0_0_20px_rgba(255,107,107,0.25)] transition"
               >
-                <FaFilePdf className="text-sm" />
-                <span>Resume</span>
+                <FaFilePdf className="text-xs" />
+                <span>Download Resume</span>
               </a>
 
-              {/* Mobile Menu Toggle */}
+              {/* Mobile Toggle */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 border border-slate-800 transition"
-                aria-label="Toggle Navigation Menu"
+                aria-label="Toggle Menu"
+                className="lg:hidden p-2 rounded-xl bg-[#151A17] border border-[#FF6B6B]/20 text-[#F5F7F4] hover:border-[#FF6B6B] transition"
               >
-                {mobileMenuOpen ? <FaTimes className="text-lg" /> : <FaBars className="text-lg" />}
+                {mobileMenuOpen ? <FaTimes /> : <FaBars />}
               </button>
             </div>
           </div>
         </div>
+      </header>
 
-        {/* Mobile Dropdown Menu */}
+      {/* Mobile Drawer */}
+      <AnimatePresence>
         {mobileMenuOpen && (
-          <div className="lg:hidden max-w-7xl mx-auto mt-2 rounded-2xl bg-[#090e1c]/95 backdrop-blur-2xl border border-slate-700/70 p-4 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200">
-            <div className="flex flex-col gap-1.5">
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.2 }}
+            className="fixed top-20 left-4 right-4 z-40 lg:hidden rounded-2xl bg-[#151A17]/95 backdrop-blur-xl border border-[#FF6B6B]/25 p-5 shadow-2xl"
+          >
+            <div className="flex flex-col space-y-2">
               {navLinks.map((link) => (
                 <Link
                   key={link.to}
                   to={link.to}
                   smooth
                   duration={500}
-                  offset={-90}
+                  offset={-80}
+                  spy
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:text-white hover:bg-slate-800/70 cursor-pointer transition flex items-center justify-between"
+                  activeClass="!text-[#FF6B6B] bg-[#FF6B6B]/10 border-[#FF6B6B]/30"
+                  className="px-4 py-2.5 rounded-xl text-sm font-medium text-[#929B93] hover:text-[#F5F7F4] border border-transparent transition cursor-pointer"
                 >
-                  <span>{link.name}</span>
-                  <span className="text-slate-500 text-xs">→</span>
+                  {link.name}
                 </Link>
               ))}
 
-              <div className="pt-3 mt-2 border-t border-slate-800 flex flex-col gap-2">
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onOpenCommandPalette();
-                  }}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono text-slate-300 bg-slate-800/80 border border-slate-700"
-                >
-                  <FaSearch />
-                  <span>Open Quick Command Palette</span>
-                </button>
-                <a
-                  href="/Uttam_Kumar_CV.pdf?v=20261031"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  download="Uttam_Kumar_CV.pdf"
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-600 shadow-md shadow-sky-500/20"
-                >
-                  <FaFilePdf />
-                  <span>Download CV (PDF)</span>
-                </a>
-              </div>
+              <a
+                href="/Uttam_Kumar_CV.pdf?v=20261206"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF6B6B] text-[#090B0A] font-display font-bold text-sm"
+              >
+                <FaFilePdf />
+                <span>Download Resume</span>
+              </a>
             </div>
-          </div>
+          </motion.div>
         )}
-      </header>
+      </AnimatePresence>
     </>
   );
 };
