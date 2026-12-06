@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-scroll";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaBars, FaTimes, FaFilePdf, FaSearch } from "react-icons/fa";
+import { FaBars, FaTimes, FaFilePdf } from "react-icons/fa";
 
-const Navbar = ({ onOpenCommandPalette }) => {
+const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -73,17 +73,6 @@ const Navbar = ({ onOpenCommandPalette }) => {
 
             {/* Right Actions */}
             <div className="flex items-center gap-2 sm:gap-3">
-              {onOpenCommandPalette && (
-                <button
-                  onClick={onOpenCommandPalette}
-                  title="Quick Search (Ctrl+K)"
-                  className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#151A17] border border-[#FF6B6B]/15 hover:border-[#FF6B6B]/40 text-xs font-mono text-[#929B93] hover:text-[#F5F7F4] transition"
-                >
-                  <FaSearch className="text-[10px] text-[#FF6B6B]" />
-                  <span>⌘K</span>
-                </button>
-              )}
-
               <a
                 href="/Uttam_Kumar_CV.pdf?v=20261206"
                 target="_blank"

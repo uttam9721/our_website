@@ -184,6 +184,24 @@ function ChatWidget() {
     );
   };
 
+  // Smart local fallback when Gemini API key is unavailable or rate-limited
+  const getLocalFallbackReply = (query) => {
+    const q = query.toLowerCase();
+    if (q.includes("tech") || q.includes("stack") || q.includes("skill")) {
+      return "Uttam's core tech stack includes **React.js, Next.js, TypeScript, JavaScript (ES6+), Tailwind CSS, Redux Toolkit** on the frontend, and **Node.js, Express.js, NestJS, MongoDB, PostgreSQL, Redis, Socket.io, Auth0 (RBAC), Docker** on the backend.";
+    }
+    if (q.includes("project") || q.includes("work") || q.includes("robotics") || q.includes("planipro") || q.includes("qalb")) {
+      return "Uttam has built **Planipro** (Aspice Affair B2B Platform), **Qalb Soulmate** (Real-time dating app with Socket.io), **BillNest** (GST invoicing), **Autonomous Robot Teleoperation Platform** (Auth0 RBAC & Swagger), **CryptoPlace**, **DPGIC LMS**, and published `cb-react-smart-loader` on NPM.";
+    }
+    if (q.includes("experience") || q.includes("company") || q.includes("job") || q.includes("intern")) {
+      return "Uttam has **1.5+ years** of experience: **Frontend Developer at I-next Web Technologies Pvt. Ltd.** (Apr 2026 – Present), **Full Stack Web Developer Intern at LzyCrazy Pvt. Ltd.** (Nov 2025 – Mar 2026), and **Web Development Intern at Amzsoft Innovexa Pvt. Ltd.** (Jul 2024 – Dec 2024).";
+    }
+    if (q.includes("contact") || q.includes("hire") || q.includes("email") || q.includes("phone") || q.includes("resume")) {
+      return "You can reach Uttam Kumar at **uttammaurya377@gmail.com** or **+91 9721039470**. You can also download his resume from the top navbar or connect on [LinkedIn](https://www.linkedin.com/in/uttam-fullstack).";
+    }
+    return "Hi! I'm **Uttam AI**. Uttam Kumar is a Frontend & MERN Stack Developer with 1.5+ years of experience (React.js, TypeScript, Node.js, MongoDB). Ask me about his **skills**, **projects**, **experience**, or **contact** details!";
+  };
+
   // ================= SEND MESSAGE =================
   const sendMessage = async (textToSend) => {
     const query = (textToSend || input).trim();
@@ -204,8 +222,7 @@ function ChatWidget() {
       }
     } catch (error) {
       console.error("Chat error:", error);
-      const fallbackReply =
-        "⚠️ Gemini is temporarily busy or rate-limited. You can reach out directly to Uttam at **uttammaurya377@gmail.com** or call **+91 9721039470**!";
+      const fallbackReply = getLocalFallbackReply(query);
       setMessages((prev) => [
         ...prev,
         {
@@ -288,13 +305,13 @@ function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.95 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="fixed bottom-24 right-4 sm:right-6 w-[94vw] sm:w-[400px] h-[580px] max-h-[82vh] bg-[#0c1222] border border-slate-800/90 rounded-2xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8),0_0_20px_rgba(56,189,248,0.15)] z-50 flex flex-col overflow-hidden backdrop-blur-xl"
+            className="fixed bottom-24 right-4 sm:right-6 w-[94vw] sm:w-[400px] h-[580px] max-h-[82vh] bg-[#151A17] border border-slate-800/90 rounded-2xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8),0_0_20px_rgba(56,189,248,0.15)] z-50 flex flex-col overflow-hidden backdrop-blur-xl"
           >
             {/* Header */}
-            <div className="bg-[#0f172a] border-b border-slate-800/90 px-4 py-3 text-white flex justify-between items-center shadow-sm select-none">
+            <div className="bg-[#151A17] border-b border-slate-800/90 px-4 py-3 text-white flex justify-between items-center shadow-sm select-none">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-sky-500/10 flex items-center justify-center border border-sky-500/30 shadow-inner">
-                  <FaRobot className="text-lg text-sky-400" />
+                <div className="w-9 h-9 rounded-xl bg-[#FF6B6B]/10 flex items-center justify-center border border-[#FF6B6B]/30 shadow-inner">
+                  <FaRobot className="text-lg text-[#FF6B6B]" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
@@ -302,8 +319,8 @@ function ChatWidget() {
                       Uttam AI
                     </h3>
                     <span className="flex h-2 w-2 relative">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF6B6B] opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF6B6B]"></span>
                     </span>
                   </div>
                   <p className="text-[10px] font-mono text-slate-400">
@@ -345,16 +362,16 @@ function ChatWidget() {
             </div>
 
             {/* Quick Prompts Bar */}
-            <div className="px-3 py-2 bg-[#080d19] border-b border-slate-800/80 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs">
+            <div className="px-3 py-2 bg-[#090B0A] border-b border-slate-800/80 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs">
               <span className="text-[10px] uppercase font-mono text-slate-500 shrink-0 flex items-center gap-1">
-                <FaMagic className="text-sky-400 text-[10px]" /> Prompts:
+                <FaMagic className="text-[#FF6B6B] text-[10px]" /> Prompts:
               </span>
               {QUICK_PROMPTS.map((prompt, idx) => (
                 <button
                   key={idx}
                   onClick={() => sendMessage(prompt)}
                   disabled={isLoading}
-                  className="shrink-0 px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-sky-500/20 text-slate-300 hover:text-sky-300 border border-slate-700/60 hover:border-sky-500/40 text-[11px] font-medium transition"
+                  className="shrink-0 px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-[#FF6B6B]/20 text-slate-300 hover:text-[#FF6B6B] border border-slate-700/60 hover:border-[#FF6B6B]/40 text-[11px] font-medium transition"
                 >
                   {prompt}
                 </button>
@@ -362,7 +379,7 @@ function ChatWidget() {
             </div>
 
             {/* Messages Scroll Area */}
-            <div className="flex-1 p-4 overflow-y-auto space-y-3.5 bg-[#070b16]/70">
+            <div className="flex-1 p-4 overflow-y-auto space-y-3.5 bg-[#090B0A]/70">
               {messages.map((msg, i) => {
                 const isUser = msg.role === "user";
                 return (
@@ -374,7 +391,7 @@ function ChatWidget() {
                     className={`flex gap-2.5 ${isUser ? "justify-end" : "justify-start"}`}
                   >
                     {!isUser && (
-                      <div className="w-7 h-7 rounded-lg bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 text-xs shrink-0 mt-0.5">
+                      <div className="w-7 h-7 rounded-lg bg-[#FF6B6B]/10 border border-[#FF6B6B]/30 flex items-center justify-center text-[#FF6B6B] text-xs shrink-0 mt-0.5">
                         <FaRobot />
                       </div>
                     )}
@@ -382,8 +399,8 @@ function ChatWidget() {
                     <div
                       className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-[13px] leading-relaxed shadow-sm ${
                         isUser
-                          ? "bg-gradient-to-r from-sky-600 to-blue-600 text-white rounded-tr-xs"
-                          : "bg-[#0e1628] border border-slate-800 text-slate-200 rounded-tl-xs"
+                          ? "bg-[#FF6B6B] text-[#090B0A] font-medium rounded-tr-xs"
+                          : "bg-[#151A17] border border-[#FF6B6B]/20 text-[#F5F7F4] rounded-tl-xs"
                       }`}
                     >
                       {isUser ? (
@@ -397,7 +414,7 @@ function ChatWidget() {
                                   {...props}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-sky-400 underline hover:text-sky-300 font-medium"
+                                  className="text-[#FF6B6B] underline hover:text-[#FF6B6B] font-medium"
                                 />
                               ),
                               code: ({ node, inline, ...props }) =>
@@ -430,13 +447,13 @@ function ChatWidget() {
                   animate={{ opacity: 1, y: 0 }}
                   className="flex items-center gap-2 text-slate-400 text-xs font-mono pl-1"
                 >
-                  <div className="w-7 h-7 rounded-lg bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 text-xs shrink-0">
+                  <div className="w-7 h-7 rounded-lg bg-[#FF6B6B]/10 border border-[#FF6B6B]/30 flex items-center justify-center text-[#FF6B6B] text-xs shrink-0">
                     <FaRobot />
                   </div>
-                  <div className="bg-[#0e1628] border border-slate-800 px-3.5 py-2 rounded-2xl rounded-tl-xs flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-bounce"></span>
+                  <div className="bg-[#151A17] border border-slate-800 px-3.5 py-2 rounded-2xl rounded-tl-xs flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B6B] animate-bounce"></span>
                     <span
-                      className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-bounce"
+                      className="w-1.5 h-1.5 rounded-full bg-[#FF6B6B] animate-bounce"
                       style={{ animationDelay: "0.15s" }}
                     ></span>
                     <span
@@ -454,7 +471,7 @@ function ChatWidget() {
             </div>
 
             {/* Input Bar */}
-            <div className="p-3 bg-[#080d19] border-t border-slate-800/80">
+            <div className="p-3 bg-[#090B0A] border-t border-slate-800/80">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -469,7 +486,7 @@ function ChatWidget() {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     placeholder="Ask about Uttam's experience, skills..."
-                    className="w-full bg-[#0d1424] text-slate-200 placeholder-slate-500 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 border border-slate-700/80 focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500/30 transition shadow-inner"
+                    className="w-full bg-[#090B0A] text-slate-200 placeholder-slate-500 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 border border-slate-700/80 focus:border-[#FF6B6B] focus:outline-none focus:ring-1 focus:ring-[#FF6B6B]/30 transition shadow-inner"
                   />
                 </div>
 
@@ -486,8 +503,8 @@ function ChatWidget() {
                   transition={{ repeat: listening ? Infinity : 0, duration: 1 }}
                   className={`p-2.5 rounded-xl border transition flex items-center justify-center shrink-0 ${
                     listening
-                      ? "bg-emerald-500 text-white border-emerald-400"
-                      : "bg-[#0d1424] hover:bg-slate-800 text-slate-400 hover:text-emerald-400 border-slate-700/80"
+                      ? "bg-[#FF6B6B] text-white border-[#FF6B6B]"
+                      : "bg-[#090B0A] hover:bg-slate-800 text-slate-400 hover:text-[#FF6B6B] border-slate-700/80"
                   }`}
                 >
                   <FaMicrophone className="text-xs sm:text-sm" />
@@ -498,7 +515,7 @@ function ChatWidget() {
                   type="submit"
                   disabled={!input.trim() || isLoading}
                   title="Send message"
-                  className="p-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-md transition flex items-center justify-center shrink-0"
+                  className="p-2.5 rounded-xl bg-gradient-to-r from-[#FF6B6B] to-[#ff8585] hover:from-[#FF6B6B] hover:to-[#ff8585] disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-md transition flex items-center justify-center shrink-0"
                 >
                   <FaPaperPlane className="text-xs sm:text-sm" />
                 </button>
@@ -522,9 +539,9 @@ function ChatWidget() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 1, duration: 0.5 }}
             onClick={() => setOpen(true)}
-            className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0c1222]/90 border border-sky-500/30 text-sky-300 text-xs font-mono shadow-lg cursor-pointer hover:border-sky-400 transition backdrop-blur-md"
+            className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#151A17]/90 border border-[#FF6B6B]/30 text-[#FF6B6B] text-xs font-mono shadow-lg cursor-pointer hover:border-[#FF6B6B] transition backdrop-blur-md"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span className="w-2 h-2 rounded-full bg-[#FF6B6B] animate-pulse"></span>
             <span>Ask Uttam AI</span>
           </motion.div>
         )}
@@ -534,10 +551,10 @@ function ChatWidget() {
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.95 }}
           aria-label="Open AI Assistant"
-          className="relative w-14 h-14 rounded-2xl bg-gradient-to-tr from-sky-600 via-indigo-600 to-emerald-500 text-white text-xl shadow-[0_10px_30px_rgba(14,165,233,0.4)] flex items-center justify-center border border-white/20 focus:outline-none"
+          className="relative w-14 h-14 rounded-2xl bg-[#151A17] text-[#FF6B6B] text-xl shadow-[0_10px_30px_rgba(255,107,107,0.3)] flex items-center justify-center border border-[#FF6B6B]/40 hover:border-[#FF6B6B] focus:outline-none transition"
         >
           {/* Subtle Ambient Pulse Ring */}
-          <span className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-sky-500 to-emerald-500 opacity-40 blur-sm animate-pulse pointer-events-none"></span>
+          <span className="absolute -inset-1 rounded-2xl bg-[#FF6B6B]/25 opacity-60 blur-sm animate-pulse pointer-events-none"></span>
 
           {unreadCount > 0 && !open && (
             <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center border-2 border-[#060913]">
