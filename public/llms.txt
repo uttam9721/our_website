@@ -1,0 +1,32 @@
+# Uttam Kumar (Uttam Maurya) — Full-Stack & Frontend Engineer
+
+> Official portfolio and engineering profile of Uttam Kumar, a Full-Stack & Frontend Engineer with 1.5+ years of commercial experience building scalable MERN stack, React.js, Next.js, and TypeScript applications.
+
+## Summary
+- **Role**: Frontend Developer | Full-Stack Developer | MERN Stack Engineer
+- **Experience**: 1.5+ Years of commercial software engineering
+- **Current Base**: Bangalore, Karnataka, India
+- **Preferred Locations**: Bangalore, Noida, Gurgaon, Delhi, Pune, Remote
+- **Availability**: Open to Full-Time Software Engineering roles
+
+## Core Technical Stack
+- **Frontend**: React.js, Next.js, TypeScript, JavaScript (ES6+), Tailwind CSS, Redux Toolkit, Framer Motion, Vite
+- **Backend**: Node.js, Express.js, REST APIs, Socket.io, Swagger / OpenAPI
+- **Databases & Auth**: MongoDB, MySQL, Firebase, Auth0 (RBAC & Multi-tenant Organizations), JWT
+- **Tools & DevOps**: Git, GitHub, Docker, Postman, Vercel
+- **Problem Solving**: 180+ DSA problems solved on LeetCode; 3-Star Java verified on HackerRank
+
+## Featured Projects
+1. **Autonomous Robot Control & Fleet Teleoperation Platform**: Real-time robotic command dispatch, telemetry monitoring, dual Auth0 login (Operator & Fleet Supervisor), multi-tenant Organizations, and RBAC.
+2. **HR & Fleet Operations with Vehicle Inspection**: Workflow system for fleet management, maintenance scheduling, and vehicle inspection tracking.
+3. **Enterprise B2B Commerce & Workflow System**: Order processing, vendor collaboration, catalog management, and transactional analytics.
+4. **cb-react-smart-loader (NPM Package)**: Published open-source lightweight smart loader library for React applications (`https://www.npmjs.com/package/cb-react-smart-loader`).
+
+## Contact & Links
+- **Website**: https://modexa.in/
+- **Email**: uttammaurya377@gmail.com
+- **Phone**: +91 9721039470
+- **GitHub**: https://github.com/uttam9721
+- **LinkedIn**: https://www.linkedin.com/in/uttam-fullstack
+- **LeetCode**: https://leetcode.com/u/uttammaurya01/
+- **Resume**: https://modexa.in/Uttam_Kumar_CV.pdf

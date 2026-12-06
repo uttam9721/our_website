@@ -1,0 +1,21 @@
+# Robots.txt for https://modexa.in/
+User-agent: *
+Allow: /
+
+# Explicitly allow AI & Generative Engine Crawlers (GEO / AEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://modexa.in/sitemap.xml
